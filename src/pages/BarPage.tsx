@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { DrinkCard } from "../components/DrinkCard";
 import { useAppState } from "../context/AppState";
 import { GROUP_LABELS, cabinet, drinks, starterBar } from "../lib/catalog";
-import { missingIngredients } from "../lib/matching";
+import { ingredientIds, missingIngredients } from "../lib/matching";
 import type { CabinetGroup } from "../types";
 
 const GROUPS: CabinetGroup[] = ["spirit", "wine", "liqueur", "mixer", "pantry"];
@@ -30,6 +30,28 @@ export function BarPage() {
     () => drinks.filter((drink) => missingIngredients(drink, cabinetSet).length === 1),
     [cabinetSet],
   );
+
+  // The shopping list: every bottle that single-handedly unlocks drinks,
+  // biggest unlock first.
+  const shopping = useMemo(() => {
+    const byId = new Map<string, { id: string; name: string; drinks: string[] }>();
+    for (const drink of close) {
+      for (const ingredient of missingIngredients(drink, cabinetSet)) {
+        const candidate = ingredientIds(ingredient).find((id) => !cabinetSet.has(id));
+        if (!candidate) continue;
+        const entry = byId.get(candidate) ?? {
+          id: candidate,
+          name: cabinet.find((item) => item.id === candidate)?.name ?? ingredient.name,
+          drinks: [],
+        };
+        entry.drinks.push(drink.name);
+        byId.set(candidate, entry);
+      }
+    }
+    return [...byId.values()].sort(
+      (a, b) => b.drinks.length - a.drinks.length || a.name.localeCompare(b.name),
+    );
+  }, [close, cabinetSet]);
 
   return (
     <div className="page bar-page">
@@ -126,6 +148,29 @@ export function BarPage() {
               <DrinkCard key={drink.slug} drink={drink} />
             ))}
           </div>
+        )}
+      </section>
+
+      <section className="match-section">
+        <h2>The shopping list</h2>
+        {shopping.length === 0 ? (
+          <p className="empty-inline">
+            Nothing to buy right now — no drink on the board is a single bottle away.
+          </p>
+        ) : (
+          <ul className="shopping-list">
+            {shopping.map((entry) => (
+              <li key={entry.id}>
+                <div>
+                  <strong>{entry.name}</strong>
+                  <span>{entry.drinks.join(", ")}</span>
+                </div>
+                <span className="shopping-count">
+                  Unlocks {entry.drinks.length} drink{entry.drinks.length === 1 ? "" : "s"}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
     </div>

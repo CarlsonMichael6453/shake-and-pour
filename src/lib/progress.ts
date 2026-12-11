@@ -23,21 +23,21 @@ export interface Badge {
 
 export const BADGES: Badge[] = [
   { id: "first-pour", name: "First Pour", description: "Make your first drink." },
-  { id: "agave-fan", name: "Agave Fan", description: "Make 3 tequila or mezcal drinks." },
+  { id: "agave-fan", name: "Agave Fan", description: "Make 3 different tequila or mezcal drinks." },
   {
     id: "stirred",
     name: "Stirred Not Shaken",
-    description: "Make 5 stirred drinks.",
+    description: "Make 5 different stirred drinks.",
   },
   {
     id: "classics",
     name: "10 Classics Mastered",
     description: "Make 10 different drinks.",
   },
-  { id: "mocktail-pro", name: "Mocktail Pro", description: "Make 5 mocktails." },
-  { id: "highball-regular", name: "Highball Regular", description: "Make 3 highballs." },
-  { id: "tiki-night", name: "Tiki Night", description: "Make 3 tiki drinks." },
-  { id: "sour-season", name: "Sour Season", description: "Make 3 sours." },
+  { id: "mocktail-pro", name: "Mocktail Pro", description: "Make 5 different mocktails." },
+  { id: "highball-regular", name: "Highball Regular", description: "Make 3 different highballs." },
+  { id: "tiki-night", name: "Tiki Night", description: "Make 3 different tiki drinks." },
+  { id: "sour-season", name: "Sour Season", description: "Make 3 different sours." },
   { id: "regulars", name: "Regulars List", description: "Save 5 favorites." },
   { id: "stocked", name: "Stocked Bar", description: "Check off 12 bottles and mixers." },
 ];

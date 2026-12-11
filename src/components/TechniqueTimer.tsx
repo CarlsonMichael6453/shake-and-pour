@@ -37,21 +37,49 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
     if (!running) return;
     endRef.current = Date.now() + leftRef.current * 1000;
     let frame = 0;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      leftRef.current = 0;
+      setRemaining(0);
+      setRunning(false);
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate([24, 40, 24]);
+      }
+    };
     const tick = () => {
       const left = Math.max(0, ((endRef.current ?? Date.now()) - Date.now()) / 1000);
       leftRef.current = left;
       setRemaining(left);
       if (left <= 0) {
-        setRunning(false);
-        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-          navigator.vibrate([24, 40, 24]);
-        }
+        finish();
         return;
       }
       frame = window.requestAnimationFrame(tick);
     };
     frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
+    // requestAnimationFrame stops while the tab is hidden or the phone is
+    // locked, so a plain timer also guards the finish (and the buzz).
+    const timeout = window.setTimeout(finish, leftRef.current * 1000 + 60);
+    // Keep the screen awake mid-shake where the browser supports it.
+    let wakeLock: { release: () => void } | null = null;
+    const nav = navigator as Navigator & {
+      wakeLock?: { request: (type: "screen") => Promise<{ release: () => void }> };
+    };
+    nav.wakeLock
+      ?.request("screen")
+      .then((lock) => {
+        wakeLock = lock;
+      })
+      .catch(() => {
+        // Wake lock is a nicety, not a requirement.
+      });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+      wakeLock?.release();
+    };
   }, [running]);
 
   const done = !running && remaining <= 0.05;

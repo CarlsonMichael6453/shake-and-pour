@@ -41,6 +41,13 @@ body {
 img { max-width: 100%; display: block; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
+
+/* Phone shell guards: no grey tap flash, no double-tap zoom, no long-press
+   callout on controls. Text and inputs stay selectable. */
+* { -webkit-tap-highlight-color: transparent; }
+button, a, label, input, select, textarea { touch-action: manipulation; }
+button, a { -webkit-touch-callout: none; }
+body { overscroll-behavior-y: none; }
 a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
 h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); }
@@ -574,6 +581,32 @@ main {
 .simple-list a { color: var(--cream); text-decoration: none; font-family: var(--serif); }
 .simple-list span { color: var(--muted); font-size: 0.85rem; }
 .match-section { display: grid; gap: 12px; }
+
+.timer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.shopping-list { list-style: none; display: grid; gap: 8px; }
+.shopping-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+.shopping-list strong { display: block; font-family: var(--serif); font-weight: 560; }
+.shopping-list li span { color: var(--muted); font-size: 0.88rem; }
+.shopping-list .shopping-count { color: var(--gold); white-space: nowrap; }
+
+@keyframes shake-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-7deg) translateY(-2px); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-5deg) translateY(-1px); }
+  80% { transform: rotate(4deg); }
+}
+.is-shaking { animation: shake-wiggle 0.55s ease-in-out; }
 
 .badge-grid { list-style: none; display: grid; gap: 8px; }
 .badge-grid li {

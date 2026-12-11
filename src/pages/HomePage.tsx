@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { DrinkCard } from "../components/DrinkCard";
+import { useAppState } from "../context/AppState";
 import {
   CATEGORY_FILTERS,
   SPIRIT_FILTERS,
@@ -9,10 +10,14 @@ import {
   drinks,
   matchesQuery,
 } from "../lib/catalog";
+import { missingIngredients } from "../lib/matching";
 import { suggestDrinkHref } from "../lib/feedback";
 
 export function HomePage() {
   const featured = useMemo(() => drinkOfTheDay(), []);
+  const { cabinetSet } = useAppState();
+  const navigate = useNavigate();
+  const [shaking, setShaking] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<(typeof CATEGORY_FILTERS)[number]>("All");
   const [family, setFamily] = useState<(typeof SPIRIT_FILTERS)[number]>("All");
@@ -32,6 +37,18 @@ export function HomePage() {
     setCategory(next);
   }
 
+  function surprise() {
+    if (shaking) return;
+    setShaking(true);
+    // Prefer a drink he can pour tonight, then one that's a bottle away,
+    // then anything on the board.
+    const readyPool = drinks.filter((drink) => missingIngredients(drink, cabinetSet).length === 0);
+    const closePool = drinks.filter((drink) => missingIngredients(drink, cabinetSet).length === 1);
+    const pool = readyPool.length > 0 ? readyPool : closePool.length > 0 ? closePool : drinks;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    window.setTimeout(() => navigate(`/drink/${pick.slug}`), 550);
+  }
+
   return (
     <div className="page discover-page">
       {!filtering && (
@@ -48,6 +65,13 @@ export function HomePage() {
               <Link to={`/make/${featured.slug}`} className="button button-ghost">
                 Make it now
               </Link>
+              <button
+                type="button"
+                className={`button button-ghost${shaking ? " is-shaking" : ""}`}
+                onClick={surprise}
+              >
+                Shake for a surprise
+              </button>
             </div>
           </div>
         </section>
