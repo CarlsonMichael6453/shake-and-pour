@@ -1,0 +1,113 @@
+import { useEffect, useRef, useState } from "react";
+import type { TimerVerb } from "../types";
+
+const VERB_LABEL: Record<TimerVerb, string> = {
+  shake: "Shake",
+  stir: "Stir",
+  blend: "Blend",
+  muddle: "Muddle",
+  swizzle: "Swizzle",
+};
+
+interface TechniqueTimerProps {
+  verb: TimerVerb;
+  seconds: number;
+  onRunningChange?: (running: boolean) => void;
+}
+
+export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTimerProps) {
+  const [remaining, setRemaining] = useState(seconds);
+  const [running, setRunning] = useState(false);
+  const leftRef = useRef(seconds);
+  const endRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setRemaining(seconds);
+    setRunning(false);
+    leftRef.current = seconds;
+    endRef.current = null;
+  }, [seconds, verb]);
+
+  useEffect(() => {
+    onRunningChange?.(running);
+    return () => onRunningChange?.(false);
+  }, [onRunningChange, running]);
+
+  useEffect(() => {
+    if (!running) return;
+    endRef.current = Date.now() + leftRef.current * 1000;
+    let frame = 0;
+    const tick = () => {
+      const left = Math.max(0, ((endRef.current ?? Date.now()) - Date.now()) / 1000);
+      leftRef.current = left;
+      setRemaining(left);
+      if (left <= 0) {
+        setRunning(false);
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          navigator.vibrate([24, 40, 24]);
+        }
+        return;
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [running]);
+
+  const done = !running && remaining <= 0.05;
+  const shown = Math.max(0, Math.ceil(remaining - 0.001));
+  const radius = 42;
+  const circumference = 2 * Math.PI * radius;
+  const progress = seconds <= 0 ? 0 : Math.min(1, remaining / seconds);
+  const label = VERB_LABEL[verb];
+
+  function start() {
+    if (done) {
+      leftRef.current = seconds;
+      setRemaining(seconds);
+    }
+    setRunning(true);
+  }
+
+  return (
+    <div className={`timer${done ? " is-done" : ""}`} aria-live="polite">
+      <div className="timer-dial" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r={radius} className="timer-track" />
+          <circle
+            cx="50"
+            cy="50"
+            r={radius}
+            className="timer-value"
+            strokeDasharray={`${circumference} ${circumference}`}
+            strokeDashoffset={circumference * (1 - progress)}
+          />
+        </svg>
+        <strong>{done ? "0" : shown}</strong>
+      </div>
+      <div className="timer-copy">
+        <p>{done ? `${label} done` : `${label} for ${seconds}s`}</p>
+        <p className="timer-note">
+          {done ? "That was a proper one. Carry on when you're ready." : "Start when the tin or glass is ready."}
+        </p>
+        <div className="timer-actions">
+          {running ? (
+            <button
+              type="button"
+              className="button"
+              onClick={() => {
+                setRunning(false);
+              }}
+            >
+              Pause
+            </button>
+          ) : (
+            <button type="button" className="button" onClick={start}>
+              {done ? "Go again" : `Start ${seconds}s ${verb}`}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
