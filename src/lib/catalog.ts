@@ -13,8 +13,14 @@ export function getDrink(slug: string | undefined): Drink | undefined {
   return bySlug.get(slug);
 }
 
-export function drinkImage(drink: Pick<Drink, "rank" | "slug">, shot: 1 | 2): string {
-  return `${import.meta.env.BASE_URL}images/drinks/${drink.rank}-${drink.slug}-${shot}.jpg`;
+/** Drinks with a single studio photo have no bar-scene frame to toggle to. */
+export function drinkPhotoCount(drink: Pick<Drink, "photoCount">): 1 | 2 {
+  return drink.photoCount === 1 ? 1 : 2;
+}
+
+export function drinkImage(drink: Pick<Drink, "rank" | "slug" | "photoCount">, shot: 1 | 2): string {
+  const frame = drinkPhotoCount(drink) === 1 ? 1 : shot;
+  return `${import.meta.env.BASE_URL}images/drinks/${drink.rank}-${drink.slug}-${frame}.jpg`;
 }
 
 /** The small square photo used in drink lists (made by scripts/make_thumbs.py). */
@@ -63,6 +69,8 @@ const searchIndex = new Map(
         drink.description,
         drink.glassware,
         ...drink.tags,
+        ...(drink.kidFriendly ? ["kid friendly"] : []),
+        ...(drink.substitutions ?? []),
         ...drink.ingredients.map((item) => item.name),
       ].join(" "),
     ),

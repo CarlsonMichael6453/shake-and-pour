@@ -7,7 +7,7 @@ export interface Level {
 }
 
 // A first pour of a drink is worth 40 XP and every repeat 10, so the whole
-// book of 150 drinks comes to 6,000 XP. The ladder runs all the way there.
+// book of 180 drinks comes to 7,200 XP. The ladder runs all the way there.
 export const LEVELS: Level[] = [
   { name: "Guest", min: 0 },
   { name: "Barback", min: 40 },
@@ -18,7 +18,7 @@ export const LEVELS: Level[] = [
   { name: "Bar Manager", min: 1400 },
   { name: "Master of the Bar", min: 2400 },
   { name: "Cocktail Legend", min: 4000 },
-  { name: "Keeper of the Whole Book", min: 6000 },
+  { name: "Keeper of the Whole Book", min: 7200 },
 ];
 
 export interface Badge {

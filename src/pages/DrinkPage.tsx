@@ -63,6 +63,7 @@ export function DrinkPage() {
             </Link>
             <ShareButton drink={drink} />
           </div>
+          {drink.kidFriendly && <p className="match-pill kid">Kid-friendly</p>}
           <ul className="meta-row">
             <li>{drink.method}</li>
             <li>{drink.difficulty}</li>

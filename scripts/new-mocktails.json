@@ -1,0 +1,1705 @@
+[
+  {
+    "rank": 151,
+    "name": "Galaxy Color-Changing Lemonade",
+    "slug": "galaxy-color-changing-lemonade",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Butterfly pea flower lemonade that magically shifts from deep indigo to purple and pink when lemon juice is poured in.",
+    "glassware": "highball glass",
+    "garnish": "star-shaped lemon slice and edible silver stars",
+    "appearance": "Layered midnight blue at the bottom turning swirling violet and pink on top, flecked with shimmer.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "fruity",
+      "tart",
+      "magical"
+    ],
+    "ingredients": [
+      {
+        "name": "Butterfly pea flower tea, chilled",
+        "oz": 4,
+        "ml": 118
+      },
+      {
+        "name": "Lemonade",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Simple syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 0.5,
+        "ml": 15,
+        "note": "poured in last for the color change"
+      },
+      {
+        "name": "Edible silver glitter",
+        "oz": 0.02,
+        "ml": 1,
+        "note": "optional"
+      }
+    ],
+    "steps": [
+      "Fill a tall glass with ice.",
+      "Pour in the lemonade and simple syrup and stir well.",
+      "Slowly pour the blue butterfly pea tea over the back of a spoon so it floats on top.",
+      "Pour in the lemon juice and watch it change from blue to purple and pink.",
+      "Garnish with a lemon star and serve with a straw."
+    ],
+    "bartenderTip": "Brew the pea flower tea strong and chill it fully; warm tea melts the ice and muddies the layers.",
+    "substitutions": [
+      "Use white grape juice plus a squeeze of lime instead of lemonade.",
+      "Use a few drops of blue spirulina in water if you can't find pea flowers (no color change)."
+    ]
+  },
+  {
+    "rank": 152,
+    "name": "Cotton Candy Fizz",
+    "slug": "cotton-candy-fizz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "A cloud of pink cotton candy that melts into a sweet, bubbly strawberry-vanilla soda at the table.",
+    "glassware": "coupe or tall glass",
+    "garnish": "fluffy cotton candy on top",
+    "appearance": "Pastel pink fizzy drink under a puffy pink cotton candy cloud.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "sweet",
+      "bubbly",
+      "vanilla"
+    ],
+    "ingredients": [
+      {
+        "name": "Strawberry syrup",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Vanilla syrup",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 5,
+        "ml": 148
+      },
+      {
+        "name": "Cotton candy",
+        "oz": 0.5,
+        "ml": 15,
+        "note": "a big fluffy handful"
+      }
+    ],
+    "steps": [
+      "Fill a glass with ice.",
+      "Add the strawberry and vanilla syrups.",
+      "Top with chilled lemon-lime soda and stir gently once.",
+      "Pile a cloud of cotton candy on top.",
+      "Serve right away and pour a little soda over the candy to watch it melt."
+    ],
+    "bartenderTip": "Add the cotton candy at the very last second, it dissolves fast.",
+    "substitutions": [
+      "Use cream soda for a creamier flavor.",
+      "Use raspberry syrup for a pink-lemonade twist."
+    ]
+  },
+  {
+    "rank": 153,
+    "name": "Blue Lagoon Splash",
+    "slug": "blue-lagoon-splash",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Bright ocean-blue coconut-lemonade soda with gummy fish swimming inside.",
+    "glassware": "hurricane or tall glass",
+    "garnish": "gummy fish and an orange slice",
+    "appearance": "Electric blue drink with fizzy bubbles and tiny gummy fish in the glass.",
+    "method": "build",
+    "ice": "crushed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "sweet",
+      "citrus",
+      "coconut"
+    ],
+    "ingredients": [
+      {
+        "name": "Blue curaçao syrup (non-alcoholic)",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Coconut water",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Lemonade",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 2,
+        "ml": 59
+      }
+    ],
+    "steps": [
+      "Fill a glass with crushed ice.",
+      "Pour in the blue syrup, coconut water and lemonade.",
+      "Stir well until the color is even.",
+      "Top with lemon-lime soda.",
+      "Garnish with gummy fish and an orange slice."
+    ],
+    "bartenderTip": "Drop the gummy fish in last so they float near the top like a little lagoon.",
+    "substitutions": [
+      "Use blue sports drink instead of syrup plus coconut water.",
+      "Use pineapple juice instead of lemonade."
+    ]
+  },
+  {
+    "rank": 154,
+    "name": "Watermelon Slush",
+    "slug": "watermelon-slush",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "A frosty blended watermelon slush that is the ultimate summer brain-freeze treat.",
+    "glassware": "tall glass",
+    "garnish": "mini watermelon wedge and lime wheel",
+    "appearance": "Thick bright pink-red slush with a frosty rim.",
+    "method": "blend",
+    "ice": "frozen",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "fruity",
+      "icy",
+      "refreshing"
+    ],
+    "ingredients": [
+      {
+        "name": "Seedless watermelon, cubed and frozen",
+        "oz": 6,
+        "ml": 177
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Honey or agave syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Cold water",
+        "oz": 1,
+        "ml": 30
+      }
+    ],
+    "steps": [
+      "Freeze the watermelon cubes for at least 2 hours.",
+      "Add watermelon, lime juice, sweetener and water to a blender.",
+      "Blend until thick and slushy, adding a splash more water if needed.",
+      "Pour into a chilled tall glass.",
+      "Garnish with a watermelon wedge and serve with a wide straw."
+    ],
+    "bartenderTip": "Freeze the watermelon, not ice, for the most intense flavor without watering it down.",
+    "substitutions": [
+      "Use strawberries instead of watermelon.",
+      "Use maple syrup if you're out of honey."
+    ]
+  },
+  {
+    "rank": 155,
+    "name": "Orange Creamsicle Cooler",
+    "slug": "orange-creamsicle-cooler",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Tastes like the ice cream truck classic: orange juice, vanilla and cream with sparkling bubbles.",
+    "glassware": "tall glass",
+    "garnish": "orange wheel and whipped cream",
+    "appearance": "Creamy sunshine orange with a swirl of white.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "creamy",
+      "orange",
+      "vanilla"
+    ],
+    "ingredients": [
+      {
+        "name": "Orange juice",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Vanilla syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Half and half",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Vanilla sparkling soda or club soda",
+        "oz": 2,
+        "ml": 59
+      }
+    ],
+    "steps": [
+      "Fill a glass with ice.",
+      "Add the orange juice and vanilla syrup and stir.",
+      "Slowly pour in the half and half.",
+      "Top with sparkling soda.",
+      "Add a swirl of whipped cream and an orange wheel."
+    ],
+    "bartenderTip": "Pour the soda gently down the side of the glass so the cream doesn't foam over.",
+    "substitutions": [
+      "Use coconut cream for a dairy-free version.",
+      "Use cream soda in place of vanilla soda."
+    ]
+  },
+  {
+    "rank": 156,
+    "name": "Shark Bite Punch",
+    "slug": "shark-bite-punch",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Blue ocean punch with a splash of red grenadine 'blood' sinking down and a gummy shark lurking on the rim.",
+    "glassware": "tall glass",
+    "garnish": "gummy shark and orange slice",
+    "appearance": "Bright blue drink with swirling red streaks at the bottom.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "fruity",
+      "sweet",
+      "spooky"
+    ],
+    "ingredients": [
+      {
+        "name": "Blue sports drink or blue punch",
+        "oz": 4,
+        "ml": 118
+      },
+      {
+        "name": "Pineapple juice",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Grenadine",
+        "oz": 0.5,
+        "ml": 15
+      }
+    ],
+    "steps": [
+      "Fill a glass with ice.",
+      "Add the blue drink and pineapple juice and stir.",
+      "Top with lemon-lime soda.",
+      "Slowly pour the grenadine down the side so it sinks and swirls like a bite.",
+      "Hang a gummy shark on the rim."
+    ],
+    "bartenderTip": "Pour grenadine slowly and don't stir; the red streaks are the whole effect.",
+    "substitutions": [
+      "Use cranberry juice in place of grenadine.",
+      "Use white grape juice in place of pineapple."
+    ]
+  },
+  {
+    "rank": 157,
+    "name": "Strawberry Lemonade Sparkler",
+    "slug": "strawberry-lemonade-sparkler",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Muddled fresh strawberries, tart lemonade and bubbles in a pretty pink drink.",
+    "glassware": "highball glass",
+    "garnish": "strawberry and lemon wheel",
+    "appearance": "Rosy pink with floating strawberry slices and tiny bubbles.",
+    "method": "muddle",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "fruity",
+      "tart",
+      "bubbly"
+    ],
+    "ingredients": [
+      {
+        "name": "Fresh strawberries",
+        "oz": 2,
+        "ml": 59,
+        "note": "about 4 berries, hulled"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Simple syrup",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Club soda",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Muddle the strawberries with the simple syrup in the bottom of a shaker or glass.",
+      "Add the lemon juice and ice, and shake or stir well.",
+      "Strain into an ice-filled glass.",
+      "Top with club soda.",
+      "Garnish with a strawberry and lemon wheel."
+    ],
+    "bartenderTip": "Taste the strawberries first; sweeter berries need less syrup.",
+    "substitutions": [
+      "Use raspberries instead of strawberries.",
+      "Use lemon-lime soda instead of club soda and skip some syrup."
+    ]
+  },
+  {
+    "rank": 158,
+    "name": "Mango Tango Fizz",
+    "slug": "mango-tango-fizz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Tropical mango juice with a zing of lime and ginger ale, served with a chili-sugar rim for the brave.",
+    "glassware": "highball glass",
+    "garnish": "mango slice and lime wheel",
+    "appearance": "Golden-orange with a sparkling rim.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "tropical",
+      "sweet",
+      "zesty"
+    ],
+    "ingredients": [
+      {
+        "name": "Mango nectar",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Ginger ale",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Grenadine",
+        "oz": 0.25,
+        "ml": 7
+      }
+    ],
+    "steps": [
+      "Rim the glass with lime and sugar (add a pinch of chili if you like).",
+      "Fill with ice.",
+      "Add mango nectar and lime juice and stir.",
+      "Top with ginger ale.",
+      "Drizzle in grenadine and garnish with mango."
+    ],
+    "bartenderTip": "Use ripe mango puree for a thicker, richer drink.",
+    "substitutions": [
+      "Use peach nectar instead of mango.",
+      "Use lemon-lime soda instead of ginger ale."
+    ]
+  },
+  {
+    "rank": 159,
+    "name": "Cherry Limeade",
+    "slug": "cherry-limeade",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Old-fashioned soda-fountain favorite: tart lime, sweet cherry and sparkle.",
+    "glassware": "highball glass",
+    "garnish": "maraschino cherries and lime wheel",
+    "appearance": "Ruby red at the bottom fading to pale lime green.",
+    "method": "build",
+    "ice": "crushed",
+    "difficulty": "easy",
+    "prepMinutes": 3,
+    "flavorTags": [
+      "cherry",
+      "tart",
+      "sweet"
+    ],
+    "ingredients": [
+      {
+        "name": "Fresh lime juice",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Maraschino cherry juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Simple syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 4,
+        "ml": 118
+      }
+    ],
+    "steps": [
+      "Fill a glass with crushed ice.",
+      "Add the lime juice, cherry juice and simple syrup.",
+      "Stir until combined.",
+      "Top with lemon-lime soda.",
+      "Garnish with two cherries and a lime wheel."
+    ],
+    "bartenderTip": "Real lime juice makes a big difference over bottled.",
+    "substitutions": [
+      "Use grenadine for the cherry juice.",
+      "Use sparkling water if you want it less sweet."
+    ]
+  },
+  {
+    "rank": 160,
+    "name": "Tropical Sunrise",
+    "slug": "tropical-sunrise",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "A sunrise in a glass with orange juice, pineapple and grenadine layers.",
+    "glassware": "hurricane or highball glass",
+    "garnish": "orange slice and cherry",
+    "appearance": "Layered red at the bottom, orange in the middle and yellow on top.",
+    "method": "layered",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "fruity",
+      "sweet",
+      "tropical"
+    ],
+    "ingredients": [
+      {
+        "name": "Orange juice",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Pineapple juice",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Grenadine",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.25,
+        "ml": 7
+      }
+    ],
+    "steps": [
+      "Fill a glass with ice.",
+      "Stir together the orange juice, pineapple juice and lime juice.",
+      "Pour the juice mix into the glass.",
+      "Slowly pour grenadine down the inside of the glass so it sinks.",
+      "Garnish with an orange slice and cherry. Don't stir."
+    ],
+    "bartenderTip": "Use a spoon held against the glass to guide the grenadine.",
+    "substitutions": [
+      "Use mango juice in place of pineapple.",
+      "Use pomegranate juice instead of grenadine."
+    ]
+  },
+  {
+    "rank": 161,
+    "name": "Root Beer Float Fizz",
+    "slug": "root-beer-float-fizz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "A fizzy root beer float with a scoop of vanilla ice cream and a cherry on top.",
+    "glassware": "pint glass or mug",
+    "garnish": "vanilla ice cream, whipped cream and cherry",
+    "appearance": "Dark foamy root beer crowned with white ice cream.",
+    "method": "build",
+    "ice": "none",
+    "difficulty": "easy",
+    "prepMinutes": 3,
+    "flavorTags": [
+      "creamy",
+      "sweet",
+      "root beer"
+    ],
+    "ingredients": [
+      {
+        "name": "Root beer, chilled",
+        "oz": 8,
+        "ml": 237
+      },
+      {
+        "name": "Vanilla ice cream",
+        "oz": 3,
+        "ml": 89,
+        "note": "1 big scoop"
+      },
+      {
+        "name": "Chocolate syrup",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Whipped cream",
+        "oz": 0.5,
+        "ml": 15
+      }
+    ],
+    "steps": [
+      "Chill a glass in the freezer for 10 minutes.",
+      "Drizzle the chocolate syrup around the inside.",
+      "Add the ice cream scoop.",
+      "Slowly pour root beer down the side of the glass.",
+      "Top with whipped cream and a cherry."
+    ],
+    "bartenderTip": "Tilt the glass while pouring to keep the foam under control.",
+    "substitutions": [
+      "Use cream soda for a vanilla float.",
+      "Use dairy-free ice cream."
+    ]
+  },
+  {
+    "rank": 162,
+    "name": "Pineapple Whip Cooler",
+    "slug": "pineapple-whip-cooler",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Inspired by the theme-park treat: creamy pineapple, coconut and lime in a frosty glass.",
+    "glassware": "tall glass",
+    "garnish": "pineapple wedge and mint",
+    "appearance": "Pale golden-yellow creamy swirl.",
+    "method": "blend",
+    "ice": "frozen",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "tropical",
+      "creamy",
+      "coconut"
+    ],
+    "ingredients": [
+      {
+        "name": "Frozen pineapple chunks",
+        "oz": 5,
+        "ml": 148
+      },
+      {
+        "name": "Coconut cream",
+        "oz": 1.5,
+        "ml": 44
+      },
+      {
+        "name": "Pineapple juice",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Honey or agave syrup",
+        "oz": 0.25,
+        "ml": 7
+      }
+    ],
+    "steps": [
+      "Add the frozen pineapple, coconut cream, juices and sweetener to a blender.",
+      "Blend until thick and smooth.",
+      "Taste and add more sweetener if needed.",
+      "Pour into a chilled glass.",
+      "Garnish with pineapple and mint."
+    ],
+    "bartenderTip": "Blend with a small splash of liquid first and add more slowly for a soft-serve texture.",
+    "substitutions": [
+      "Use vanilla yogurt instead of coconut cream.",
+      "Use mango chunks for a mango whip."
+    ]
+  },
+  {
+    "rank": 163,
+    "name": "Berry Blast Fizz",
+    "slug": "berry-blast-fizz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Mixed berries, lemon and bubbles, an explosion of purple and red flavor.",
+    "glassware": "highball glass",
+    "garnish": "skewered berries and mint",
+    "appearance": "Deep purple-red with bubbles and floating berries.",
+    "method": "muddle",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "berry",
+      "tart",
+      "bubbly"
+    ],
+    "ingredients": [
+      {
+        "name": "Mixed berries",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Honey syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Muddle the berries with the honey syrup in a glass.",
+      "Add the lemon juice and fill with ice.",
+      "Stir to chill.",
+      "Top with lemon-lime soda.",
+      "Garnish with a berry skewer and mint."
+    ],
+    "bartenderTip": "Use frozen berries in winter; thaw them first for more juice.",
+    "substitutions": [
+      "Use any berry you have.",
+      "Use agave syrup instead of honey syrup."
+    ]
+  },
+  {
+    "rank": 164,
+    "name": "Unicorn Sparkle Punch",
+    "slug": "unicorn-sparkle-punch",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "A dreamy pastel party punch in pink, purple and blue with rainbow sprinkles.",
+    "glassware": "stemmed glass or tall glass",
+    "garnish": "whipped cream, rainbow sprinkles and a candy star",
+    "appearance": "Pastel swirls of pink, lilac and sky blue topped with cream.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "sweet",
+      "fruity",
+      "party"
+    ],
+    "ingredients": [
+      {
+        "name": "White grape juice",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Raspberry syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Blue sports drink",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Whipped cream",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Rainbow sprinkles",
+        "oz": 0.05,
+        "ml": 1
+      }
+    ],
+    "steps": [
+      "Fill a glass with ice.",
+      "Pour in the grape juice and raspberry syrup and stir.",
+      "Slowly float the blue drink on top.",
+      "Top with lemon-lime soda.",
+      "Finish with whipped cream and rainbow sprinkles."
+    ],
+    "bartenderTip": "Make a big batch in a punch bowl for parties and add soda right before serving.",
+    "substitutions": [
+      "Use pink lemonade as the base.",
+      "Use edible glitter instead of sprinkles."
+    ]
+  },
+  {
+    "rank": 165,
+    "name": "Rainbow Sherbet Float",
+    "slug": "rainbow-sherbet-float",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": true,
+    "description": "Scoops of rainbow sherbet in fizzy lemon-lime soda, a foamy, colorful float that kids love.",
+    "glassware": "tall glass or mug",
+    "garnish": "extra sherbet scoop, rainbow sprinkles and a cherry",
+    "appearance": "Swirled pink, orange and green sherbet melting into a fizzy pale green soda.",
+    "method": "build",
+    "ice": "none",
+    "difficulty": "easy",
+    "prepMinutes": 3,
+    "flavorTags": [
+      "sweet",
+      "fruity",
+      "creamy"
+    ],
+    "ingredients": [
+      {
+        "name": "Rainbow sherbet",
+        "oz": 4,
+        "ml": 118,
+        "note": "2 scoops"
+      },
+      {
+        "name": "Lemon-lime soda",
+        "oz": 6,
+        "ml": 177
+      },
+      {
+        "name": "Whipped cream",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Rainbow sprinkles",
+        "oz": 0.05,
+        "ml": 1
+      }
+    ],
+    "steps": [
+      "Chill a tall glass in the freezer for 10 minutes.",
+      "Add two scoops of rainbow sherbet.",
+      "Slowly pour the lemon-lime soda over the sherbet so it foams.",
+      "Top with whipped cream and sprinkles.",
+      "Add a cherry and serve with a spoon and a straw."
+    ],
+    "bartenderTip": "Pour slowly and let the foam settle once before topping off to avoid overflowing.",
+    "substitutions": [
+      "Use orange soda for a creamsicle-style float.",
+      "Use dairy-free sorbet."
+    ]
+  },
+  {
+    "rank": 166,
+    "name": "Espresso Tonic Zero",
+    "slug": "espresso-tonic-zero",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Bright tonic water topped with a shot of espresso, a bitter-sweet citrus coffee fizz.",
+    "glassware": "highball glass",
+    "garnish": "orange peel",
+    "appearance": "Dark espresso cascading over clear tonic with a tan crema cap.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "coffee",
+      "bitter",
+      "citrus"
+    ],
+    "ingredients": [
+      {
+        "name": "Tonic water",
+        "oz": 4,
+        "ml": 118
+      },
+      {
+        "name": "Espresso, chilled",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Fresh orange juice",
+        "oz": 0.25,
+        "ml": 7
+      }
+    ],
+    "steps": [
+      "Fill a glass with ice.",
+      "Add the tonic water and orange juice.",
+      "Slowly pour the chilled espresso over the back of a spoon.",
+      "Express an orange peel over the top.",
+      "Drop in the peel and serve without stirring."
+    ],
+    "bartenderTip": "Chill the espresso fast over ice so it doesn't melt your tonic.",
+    "substitutions": [
+      "Use cold brew concentrate.",
+      "Use grapefruit soda instead of tonic."
+    ]
+  },
+  {
+    "rank": 167,
+    "name": "Cucumber Mint Cooler",
+    "slug": "cucumber-mint-cooler",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "A spa-fresh blend of cucumber, mint and lime with a light bubbly finish.",
+    "glassware": "collins glass",
+    "garnish": "cucumber ribbon and mint sprig",
+    "appearance": "Pale green and crystal clear with a cucumber ribbon.",
+    "method": "muddle",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "herbal",
+      "fresh",
+      "green"
+    ],
+    "ingredients": [
+      {
+        "name": "Cucumber slices",
+        "oz": 1.5,
+        "ml": 44,
+        "note": "4-5 slices"
+      },
+      {
+        "name": "Mint leaves",
+        "oz": 0.1,
+        "ml": 3,
+        "note": "8 leaves"
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Simple syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Club soda",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Muddle cucumber and mint gently with the simple syrup.",
+      "Add lime juice and ice, and shake briefly.",
+      "Strain into an ice-filled glass.",
+      "Top with club soda.",
+      "Garnish with a cucumber ribbon and mint."
+    ],
+    "bartenderTip": "Slap the mint in your hand before using it to release the aroma without bitterness.",
+    "substitutions": [
+      "Use basil instead of mint.",
+      "Use sparkling mineral water."
+    ]
+  },
+  {
+    "rank": 168,
+    "name": "Hibiscus Ginger Spritz",
+    "slug": "hibiscus-ginger-spritz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Tart ruby hibiscus tea with ginger spice and a bubbly finish.",
+    "glassware": "wine glass",
+    "garnish": "dried hibiscus flower and orange twist",
+    "appearance": "Vivid magenta ruby, sparkling and clear.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "floral",
+      "spicy",
+      "tart"
+    ],
+    "ingredients": [
+      {
+        "name": "Hibiscus tea, chilled",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Ginger syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Sparkling water",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Fill a wine glass with ice.",
+      "Add the hibiscus tea, ginger syrup and lime juice.",
+      "Stir gently.",
+      "Top with sparkling water.",
+      "Garnish with an orange twist and a hibiscus flower."
+    ],
+    "bartenderTip": "Steep the hibiscus 8 minutes for a bold, tart base.",
+    "substitutions": [
+      "Use ginger beer in place of ginger syrup and sparkling water.",
+      "Use cranberry juice instead of hibiscus tea."
+    ]
+  },
+  {
+    "rank": 169,
+    "name": "Rosemary Grapefruit Fizz",
+    "slug": "rosemary-grapefruit-fizz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Fresh grapefruit juice with a piney rosemary syrup and a sparkling lift.",
+    "glassware": "highball glass",
+    "garnish": "rosemary sprig and grapefruit wedge",
+    "appearance": "Blush pink with a green rosemary sprig.",
+    "method": "shake",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "herbal",
+      "citrus",
+      "tart"
+    ],
+    "ingredients": [
+      {
+        "name": "Fresh grapefruit juice",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Rosemary simple syrup",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Club soda",
+        "oz": 2,
+        "ml": 59
+      }
+    ],
+    "steps": [
+      "Shake grapefruit juice, rosemary syrup and lime juice with ice.",
+      "Strain into an ice-filled glass.",
+      "Top with club soda.",
+      "Lightly torch or clap a rosemary sprig to wake up its aroma.",
+      "Garnish with the rosemary and grapefruit."
+    ],
+    "bartenderTip": "To make rosemary syrup, simmer 1 cup sugar, 1 cup water and 3 sprigs for 5 minutes and cool.",
+    "substitutions": [
+      "Use thyme syrup.",
+      "Use pink grapefruit soda in place of juice and soda."
+    ]
+  },
+  {
+    "rank": 170,
+    "name": "Spiced Apple Mule",
+    "slug": "spiced-apple-mule",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Apple cider and ginger beer with cinnamon, a cozy fall mule.",
+    "glassware": "copper mug",
+    "garnish": "apple slice and cinnamon stick",
+    "appearance": "Golden amber in a copper mug.",
+    "method": "build",
+    "ice": "crushed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "apple",
+      "spicy",
+      "ginger"
+    ],
+    "ingredients": [
+      {
+        "name": "Apple cider",
+        "oz": 2.5,
+        "ml": 74
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Cinnamon syrup",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Ginger beer",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Fill a copper mug with crushed ice.",
+      "Add the apple cider, lime juice and cinnamon syrup.",
+      "Stir briefly.",
+      "Top with ginger beer.",
+      "Garnish with an apple slice and cinnamon stick."
+    ],
+    "bartenderTip": "Spicy ginger beer makes the best mule; look for one with real ginger bite.",
+    "substitutions": [
+      "Use pear juice instead of cider.",
+      "Use maple syrup if you have no cinnamon syrup."
+    ]
+  },
+  {
+    "rank": 171,
+    "name": "Blackberry Bramble Zero",
+    "slug": "blackberry-bramble-zero",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Muddled blackberries and lemon over crushed ice, with a blackberry drizzle.",
+    "glassware": "rocks glass",
+    "garnish": "blackberries and lemon wheel",
+    "appearance": "Deep purple drizzles over crushed ice.",
+    "method": "muddle",
+    "ice": "crushed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "berry",
+      "tart",
+      "sweet"
+    ],
+    "ingredients": [
+      {
+        "name": "Blackberries",
+        "oz": 1.5,
+        "ml": 44
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Simple syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Non-alcoholic gin alternative",
+        "oz": 1.5,
+        "ml": 44,
+        "note": "optional"
+      },
+      {
+        "name": "Soda water",
+        "oz": 2,
+        "ml": 59
+      }
+    ],
+    "steps": [
+      "Muddle half the blackberries with simple syrup.",
+      "Add lemon juice and gin alternative if using, with ice, and shake.",
+      "Strain into a glass of crushed ice.",
+      "Top with soda water.",
+      "Drizzle the remaining muddled berries and garnish."
+    ],
+    "bartenderTip": "Muddle gently so the seeds don't turn bitter.",
+    "substitutions": [
+      "Use raspberries instead of blackberries.",
+      "Skip the gin alternative and use a splash of tonic."
+    ]
+  },
+  {
+    "rank": 172,
+    "name": "Pineapple Jalapeño Mockarita",
+    "slug": "pineapple-jalapeno-mockarita",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Sweet pineapple and lime with a slow jalapeño heat and a salted rim.",
+    "glassware": "rocks glass",
+    "garnish": "jalapeño slice and salted rim",
+    "appearance": "Pale gold with a green pepper slice.",
+    "method": "shake",
+    "ice": "cubed",
+    "difficulty": "medium",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "spicy",
+      "tropical",
+      "tart"
+    ],
+    "ingredients": [
+      {
+        "name": "Pineapple juice",
+        "oz": 2.5,
+        "ml": 74
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Agave syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Jalapeño slices",
+        "oz": 0.1,
+        "ml": 3,
+        "note": "2-3 slices"
+      }
+    ],
+    "steps": [
+      "Rim a glass with lime and salt.",
+      "Muddle jalapeño with the agave in a shaker.",
+      "Add pineapple juice, lime juice and ice, and shake hard.",
+      "Strain into an ice-filled glass.",
+      "Garnish with a jalapeño slice."
+    ],
+    "bartenderTip": "Remove the seeds for mild heat; keep them for a kick.",
+    "substitutions": [
+      "Use serrano for more heat.",
+      "Use mango juice for a sweeter version."
+    ]
+  },
+  {
+    "rank": 173,
+    "name": "Yuzu Peach Spritz",
+    "slug": "yuzu-peach-spritz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Fragrant yuzu and ripe peach nectar, floral and tart with a gentle fizz.",
+    "glassware": "wine glass",
+    "garnish": "peach slice and thyme",
+    "appearance": "Soft peach-gold with tiny bubbles.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 4,
+    "flavorTags": [
+      "citrus",
+      "floral",
+      "stone fruit"
+    ],
+    "ingredients": [
+      {
+        "name": "Peach nectar",
+        "oz": 2.5,
+        "ml": 74
+      },
+      {
+        "name": "Yuzu juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Honey syrup",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Sparkling water",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Fill a wine glass with ice.",
+      "Add the peach nectar, yuzu juice and honey syrup.",
+      "Stir gently.",
+      "Top with sparkling water.",
+      "Garnish with a peach slice and thyme."
+    ],
+    "bartenderTip": "Yuzu is tart and aromatic; start with less and add to taste.",
+    "substitutions": [
+      "Use half lemon, half grapefruit juice instead of yuzu.",
+      "Use apricot nectar."
+    ]
+  },
+  {
+    "rank": 174,
+    "name": "Berry Basil Smash",
+    "slug": "berry-basil-smash",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Strawberry, blueberry and basil crushed with lemon for an herby berry cooler.",
+    "glassware": "rocks glass",
+    "garnish": "basil leaf and berries",
+    "appearance": "Berry red-purple with green basil flecks.",
+    "method": "muddle",
+    "ice": "crushed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "berry",
+      "herbal",
+      "fresh"
+    ],
+    "ingredients": [
+      {
+        "name": "Mixed berries",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Basil leaves",
+        "oz": 0.1,
+        "ml": 3,
+        "note": "6 leaves"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Simple syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Soda water",
+        "oz": 2,
+        "ml": 59
+      }
+    ],
+    "steps": [
+      "Muddle berries, basil and syrup in a shaker.",
+      "Add lemon juice and ice, and shake.",
+      "Double strain into a glass of crushed ice.",
+      "Top with soda water.",
+      "Garnish with a basil leaf and a berry."
+    ],
+    "bartenderTip": "Add basil last when muddling to avoid bitterness.",
+    "substitutions": [
+      "Use mint instead of basil.",
+      "Use balsamic vinegar 1 tsp for a savory-sweet twist."
+    ]
+  },
+  {
+    "rank": 175,
+    "name": "Blood Orange Paloma Zero",
+    "slug": "blood-orange-paloma-zero",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Blood orange and grapefruit with a salty rim and sparkling grapefruit soda.",
+    "glassware": "highball glass",
+    "garnish": "salted rim and blood orange wheel",
+    "appearance": "Deep orange-red with a salty rim.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "citrus",
+      "tart",
+      "salty"
+    ],
+    "ingredients": [
+      {
+        "name": "Blood orange juice",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Fresh grapefruit juice",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Agave syrup",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Sparkling water",
+        "oz": 2,
+        "ml": 59
+      }
+    ],
+    "steps": [
+      "Rim a glass with lime and salt.",
+      "Fill with ice.",
+      "Add blood orange, grapefruit and lime juices and agave.",
+      "Stir to combine.",
+      "Top with sparkling water and garnish with a wheel."
+    ],
+    "bartenderTip": "Use fresh juice for the best color and flavor.",
+    "substitutions": [
+      "Use regular orange if blood oranges are out of season.",
+      "Use pink grapefruit soda."
+    ]
+  },
+  {
+    "rank": 176,
+    "name": "Cranberry Sage Spritz",
+    "slug": "cranberry-sage-spritz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Tart cranberry with a sage-honey syrup and bubbles, perfect for the holidays.",
+    "glassware": "wine glass",
+    "garnish": "sage leaf and sugared cranberries",
+    "appearance": "Ruby red with a green sage leaf.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "tart",
+      "herbal",
+      "seasonal"
+    ],
+    "ingredients": [
+      {
+        "name": "Cranberry juice, unsweetened",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Sage honey syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.25,
+        "ml": 7
+      },
+      {
+        "name": "Sparkling water",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Fill a wine glass with ice.",
+      "Add cranberry juice, sage honey syrup and lime juice.",
+      "Stir gently.",
+      "Top with sparkling water.",
+      "Garnish with a sage leaf and cranberries."
+    ],
+    "bartenderTip": "Warm honey and water with sage for 5 minutes to make the syrup.",
+    "substitutions": [
+      "Use rosemary instead of sage.",
+      "Use pomegranate juice."
+    ]
+  },
+  {
+    "rank": 177,
+    "name": "Ginger Peach Collins",
+    "slug": "ginger-peach-collins",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Peach purée, ginger and lemon over ice, a Southern-style summer cooler.",
+    "glassware": "collins glass",
+    "garnish": "peach slice and mint",
+    "appearance": "Soft orange-pink with bubbles.",
+    "method": "shake",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "peach",
+      "ginger",
+      "citrus"
+    ],
+    "ingredients": [
+      {
+        "name": "Peach purée",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Ginger syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Soda water",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Shake peach purée, lemon juice and ginger syrup with ice.",
+      "Strain into an ice-filled collins glass.",
+      "Top with soda water.",
+      "Stir gently.",
+      "Garnish with a peach slice and mint."
+    ],
+    "bartenderTip": "Frozen peaches thawed and blended work well when fresh are out of season.",
+    "substitutions": [
+      "Use nectarine.",
+      "Use ginger beer for extra heat."
+    ]
+  },
+  {
+    "rank": 178,
+    "name": "Lavender Lemonade",
+    "slug": "lavender-lemonade",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Calming lavender syrup and tart lemon, light and floral.",
+    "glassware": "stemmed glass",
+    "garnish": "lavender sprig and lemon wheel",
+    "appearance": "Soft lilac with a lemon wheel.",
+    "method": "shake",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "floral",
+      "citrus",
+      "sweet"
+    ],
+    "ingredients": [
+      {
+        "name": "Fresh lemon juice",
+        "oz": 1,
+        "ml": 30
+      },
+      {
+        "name": "Lavender syrup",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Cold water",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Sparkling water",
+        "oz": 1,
+        "ml": 30
+      }
+    ],
+    "steps": [
+      "Shake lemon juice and lavender syrup with ice.",
+      "Strain into a glass over fresh ice.",
+      "Add cold water and sparkling water.",
+      "Stir gently.",
+      "Garnish with lavender and a lemon wheel."
+    ],
+    "bartenderTip": "Don't over-steep the lavender or it tastes soapy; 5 minutes is plenty.",
+    "substitutions": [
+      "Use rose syrup.",
+      "Use elderflower syrup."
+    ]
+  },
+  {
+    "rank": 179,
+    "name": "Smoked Maple Ginger Fizz",
+    "slug": "smoked-maple-ginger-fizz",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "Maple syrup, lemon and ginger beer with a hint of smoke from a torched rosemary garnish.",
+    "glassware": "rocks glass",
+    "garnish": "torched rosemary and lemon twist",
+    "appearance": "Warm amber with a smoking herb on top.",
+    "method": "build",
+    "ice": "large cube",
+    "difficulty": "medium",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "smoky",
+      "spicy",
+      "maple"
+    ],
+    "ingredients": [
+      {
+        "name": "Maple syrup",
+        "oz": 0.5,
+        "ml": 15
+      },
+      {
+        "name": "Fresh lemon juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Smoked tea, brewed and chilled",
+        "oz": 2,
+        "ml": 59
+      },
+      {
+        "name": "Ginger beer",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Add maple syrup, lemon juice and smoked tea to a glass.",
+      "Stir to dissolve the maple.",
+      "Add a large ice cube.",
+      "Top with ginger beer.",
+      "Briefly torch a rosemary sprig and garnish."
+    ],
+    "bartenderTip": "Lapsang souchong tea provides a natural smoky depth.",
+    "substitutions": [
+      "Use a drop of liquid smoke.",
+      "Use honey for the maple."
+    ]
+  },
+  {
+    "rank": 180,
+    "name": "Spicy Garden Michelada Zero",
+    "slug": "spicy-garden-michelada-zero",
+    "category": "mocktail",
+    "base_spirit": "non-alcoholic",
+    "kidFriendly": false,
+    "description": "A savory tomato, lime and hot sauce refresher with a spicy rim, no beer required.",
+    "glassware": "pint glass",
+    "garnish": "tajín rim, lime and celery stick",
+    "appearance": "Brick red with a chili-lime rim.",
+    "method": "build",
+    "ice": "cubed",
+    "difficulty": "easy",
+    "prepMinutes": 5,
+    "flavorTags": [
+      "savory",
+      "spicy",
+      "umami"
+    ],
+    "ingredients": [
+      {
+        "name": "Tomato juice",
+        "oz": 3,
+        "ml": 89
+      },
+      {
+        "name": "Fresh lime juice",
+        "oz": 0.75,
+        "ml": 22
+      },
+      {
+        "name": "Worcestershire sauce",
+        "oz": 0.1,
+        "ml": 3,
+        "note": "a few dashes (check vegan)"
+      },
+      {
+        "name": "Hot sauce",
+        "oz": 0.05,
+        "ml": 1,
+        "note": "to taste"
+      },
+      {
+        "name": "Non-alcoholic lager",
+        "oz": 3,
+        "ml": 89
+      }
+    ],
+    "steps": [
+      "Rim a glass with lime and chili salt.",
+      "Fill with ice.",
+      "Add tomato juice, lime juice, Worcestershire and hot sauce.",
+      "Stir to combine.",
+      "Top with non-alcoholic lager and garnish with celery and lime."
+    ],
+    "bartenderTip": "Taste and adjust the heat and salt; the rim does most of the work.",
+    "substitutions": [
+      "Use sparkling water if you don't have non-alcoholic beer.",
+      "Use clamato for extra umami."
+    ]
+  }
+]

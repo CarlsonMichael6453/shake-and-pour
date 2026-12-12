@@ -18,7 +18,7 @@ export function AboutPage() {
         <p className="eyebrow">About</p>
         <h1>Shake & Pour</h1>
         <p>
-          A pocket bar book for 150 drinks people actually order. Measured recipes, a cabinet
+          A pocket bar book for 180 drinks people actually order. Measured recipes, a cabinet
           matcher, and a make-it-now walkthrough for when the glass is already in your hand.
         </p>
       </header>
@@ -92,7 +92,7 @@ export function AboutPage() {
         </p>
         <p>
           Not drinking tonight? Tap <strong>Mocktails only</strong> on Discover for the alcohol-free
-          list.
+          list. Making something for kids? <strong>Kid-friendly</strong> is the colorful short list.
         </p>
       </section>
 

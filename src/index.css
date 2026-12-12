@@ -409,6 +409,8 @@ main {
 }
 .match-pill.good { color: #1a120c; background: var(--leaf); }
 .match-pill.close { color: #1a120c; background: var(--gold); }
+.match-pill.kid { color: #1a120c; background: var(--citrus); }
+.kid-toggle.is-on { background: var(--citrus); color: #1a120c; border-color: transparent; }
 .fav-button {
   position: absolute;
   top: 8px;

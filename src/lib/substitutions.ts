@@ -72,8 +72,16 @@ const RULES: Rule[] = [
 
 /** Beginner swaps that actually apply to this recipe, most useful first. */
 export function swapTips(drink: Drink): SwapTip[] {
+  const written = (drink.substitutions ?? []).map((body, index) => ({
+    id: `written-${index}`,
+    title: "Another way",
+    body,
+  }));
   const ids = ingredientIds(drink);
-  return RULES.filter((rule) => rule.when(ids, drink))
-    .slice(0, 4)
-    .map(({ id, title, body }) => ({ id, title, body }));
+  const generic = RULES.filter((rule) => rule.when(ids, drink)).map(({ id, title, body }) => ({
+    id,
+    title,
+    body,
+  }));
+  return [...written, ...generic].slice(0, 4);
 }

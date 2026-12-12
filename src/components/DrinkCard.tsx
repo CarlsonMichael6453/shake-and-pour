@@ -23,6 +23,7 @@ export function DrinkCard({ drink }: { drink: Drink }) {
     drink.method,
     kind === "ready" ? "Ready in your bar" : "",
     need ? `Needs ${need}` : "",
+    drink.kidFriendly ? "Kid-friendly" : "",
   ]
     .filter(Boolean)
     .join(". ");
@@ -47,6 +48,7 @@ export function DrinkCard({ drink }: { drink: Drink }) {
           <p className="card-meta">
             {drink.spiritFamily === "Mocktail" ? "Zero-proof" : drink.spiritFamily} · {drink.method}
           </p>
+          {drink.kidFriendly && <p className="match-pill kid">Kid-friendly</p>}
           {kind === "ready" && <p className="match-pill good">Ready in your bar</p>}
           {kind === "close" && need && <p className="match-pill close">Needs: {need}</p>}
         </div>

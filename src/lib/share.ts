@@ -17,7 +17,7 @@ export async function shareApp(): Promise<ShareOutcome> {
   const url = `${window.location.origin}${import.meta.env.BASE_URL}`;
   const payload = {
     title: "Shake & Pour",
-    text: "Shake & Pour — measured recipes for 150 bar drinks.",
+    text: "Shake & Pour — measured recipes for 180 bar drinks.",
     url,
   };
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {

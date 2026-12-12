@@ -1,6 +1,6 @@
 # Shake & Pour
 
-A mobile-first guide to 150 bar drinks, made by **KoiFlame Studios LLC**.
+A mobile-first guide to 180 bar drinks, made by **KoiFlame Studios LLC**.
 
 Recipes include measured ingredients (ounces or milliliters), method, ice, difficulty, flavor tags, step-by-step instructions, and a bartender tip. Make It Now walks through a drink with a shake or stir timer. My Bar matches your bottles to what you can pour. Favorites, drinks made, and badges stay in this browser.
 

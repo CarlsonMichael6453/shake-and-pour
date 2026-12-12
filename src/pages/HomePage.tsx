@@ -31,12 +31,13 @@ interface FinderState {
   category: CategoryFilter;
   family: FamilyFilter;
   show: ShowFilter;
+  kidsOnly: boolean;
 }
 
 // The search and filters are remembered for this visit, so pressing Back from
 // a drink returns to the same list instead of a cleared one.
 const FINDER_KEY = "shake-pour:finder";
-const EMPTY_FINDER: FinderState = { query: "", category: "All", family: "All", show: "all" };
+const EMPTY_FINDER: FinderState = { query: "", category: "All", family: "All", show: "all", kidsOnly: false };
 
 function loadFinder(): FinderState {
   try {
@@ -49,6 +50,7 @@ function loadFinder(): FinderState {
       category: CATEGORY_FILTERS.find((item) => item === value.category) ?? "All",
       family: SPIRIT_FILTERS.find((item) => item === value.family) ?? "All",
       show: SHOW_FILTERS.find((item) => item === value.show) ?? "all",
+      kidsOnly: value.kidsOnly === true,
     };
   } catch {
     return EMPTY_FINDER;
@@ -78,6 +80,7 @@ export function HomePage() {
   const [category, setCategory] = useState<CategoryFilter>(initial.category);
   const [family, setFamily] = useState<FamilyFilter>(initial.family);
   const [show, setShow] = useState<ShowFilter>(initial.show);
+  const [kidsOnly, setKidsOnly] = useState(initial.kidsOnly);
   // Phones that hand over motion without asking (Android) are ready at once.
   // iPhones ask first, and only after a tap.
   const [motionReady, setMotionReady] = useState(
@@ -86,8 +89,8 @@ export function HomePage() {
   const leaving = useRef<number | null>(null);
 
   useEffect(() => {
-    saveFinder({ query, category, family, show });
-  }, [query, category, family, show]);
+    saveFinder({ query, category, family, show, kidsOnly });
+  }, [query, category, family, show, kidsOnly]);
 
   useEffect(() => {
     return () => {
@@ -106,12 +109,13 @@ export function HomePage() {
         if (show === "favorites") return favoriteSet.has(drink.slug);
         return true;
       })
+      .filter((drink) => (kidsOnly ? drink.kidFriendly === true : true))
       .filter((drink) => matchesQuery(drink, query))
       .sort((a, b) => a.rank - b.rank);
-  }, [category, family, query, show, cabinetSet, favoriteSet]);
+  }, [category, family, kidsOnly, query, show, cabinetSet, favoriteSet]);
 
   const filtering =
-    query.trim().length > 0 || category !== "All" || family !== "All" || show !== "all";
+    query.trim().length > 0 || category !== "All" || family !== "All" || show !== "all" || kidsOnly;
 
   function chooseCategory(next: CategoryFilter) {
     setCategory(next);
@@ -232,6 +236,14 @@ export function HomePage() {
             onClick={() => chooseCategory(mocktailsOnly ? "All" : "Mocktail")}
           >
             Mocktails only
+          </button>
+          <button
+            type="button"
+            className={`quick-toggle kid-toggle${kidsOnly ? " is-on" : ""}`}
+            aria-pressed={kidsOnly}
+            onClick={() => setKidsOnly((on) => !on)}
+          >
+            Kid-friendly
           </button>
         </div>
       </div>
