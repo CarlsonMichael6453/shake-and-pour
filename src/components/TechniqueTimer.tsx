@@ -19,12 +19,15 @@ interface TechniqueTimerProps {
 export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTimerProps) {
   const [remaining, setRemaining] = useState(seconds);
   const [running, setRunning] = useState(false);
+  const [armed, setArmed] = useState(false);
+  const [epoch, setEpoch] = useState(0);
   const leftRef = useRef(seconds);
   const endRef = useRef<number | null>(null);
 
   useEffect(() => {
     setRemaining(seconds);
     setRunning(false);
+    setArmed(false);
     leftRef.current = seconds;
     endRef.current = null;
   }, [seconds, verb]);
@@ -47,8 +50,10 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
       setRunning(false);
       stopTechniqueLoop();
       playTimerDone();
-      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-        navigator.vibrate([24, 40, 24]);
+      try {
+        navigator.vibrate?.([120, 60, 120]);
+      } catch {
+        // Vibration is optional, and some browsers refuse it off a fresh tap.
       }
     };
     const tick = () => {
@@ -91,7 +96,7 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
       stopTechniqueLoop();
       wakeLock?.release();
     };
-  }, [running, verb]);
+  }, [epoch, running, verb]);
 
   const done = !running && remaining <= 0.05;
   const shown = Math.max(0, Math.ceil(remaining - 0.001));
@@ -107,8 +112,21 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
       leftRef.current = seconds;
       setRemaining(seconds);
     }
+    setArmed(true);
     setRunning(true);
   }
+
+  function reset() {
+    leftRef.current = seconds;
+    endRef.current = null;
+    setRemaining(seconds);
+    // A pause returns to the full, unstarted countdown. A running timer
+    // restarts from the full time without waiting it out.
+    if (!running) setArmed(false);
+    setEpoch((value) => value + 1);
+  }
+
+  const paused = !running && !done && armed;
 
   return (
     <div className={`timer${done ? " is-done" : ""}`} aria-live="polite">
@@ -144,7 +162,12 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
             </button>
           ) : (
             <button type="button" className="button" onClick={start}>
-              {done ? "Go again" : `Start ${seconds}s ${verb}`}
+              {done ? "Go again" : paused ? "Resume" : `Start ${seconds}s ${verb}`}
+            </button>
+          )}
+          {(running || paused) && (
+            <button type="button" className="button button-ghost" onClick={reset} aria-label="Reset timer">
+              Reset
             </button>
           )}
         </div>

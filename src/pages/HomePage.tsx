@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useNavigationType } from "react-router-dom";
+import { CopyMessageButton } from "../components/CopyMessageButton";
 import { DrinkCard } from "../components/DrinkCard";
+import { useGlossary } from "../components/GlossaryDrawer";
 import { useAppState } from "../context/AppState";
 import {
   CATEGORY_FILTERS,
@@ -9,9 +11,10 @@ import {
   drinkOfTheDay,
   drinks,
   matchesQuery,
+  matchesSpirit,
 } from "../lib/catalog";
 import { missingIngredients } from "../lib/matching";
-import { suggestDrinkHref } from "../lib/feedback";
+import { suggestDrinkBody, suggestDrinkHref } from "../lib/feedback";
 import { motionNeedsPermission, motionSupported, requestMotionAccess, useShake } from "../lib/motion";
 import { playRattle, unlockSound } from "../lib/sound";
 import { usePageTitle } from "../lib/title";
@@ -63,6 +66,7 @@ function saveFinder(state: FinderState) {
 export function HomePage() {
   usePageTitle();
   const featured = useMemo(() => drinkOfTheDay(), []);
+  const { openGlossary } = useGlossary();
   const { cabinet, cabinetSet, favoriteSet } = useAppState();
   const navigate = useNavigate();
   // Restore the last search only when arriving with Back (or a reload).
@@ -96,7 +100,7 @@ export function HomePage() {
   const results = useMemo(() => {
     return drinks
       .filter((drink) => (category === "All" ? true : drink.filterCategory === category))
-      .filter((drink) => (family === "All" ? true : drink.spiritFamily === family))
+      .filter((drink) => matchesSpirit(drink, family))
       .filter((drink) => {
         if (show === "ready") return missingIngredients(drink, cabinetSet).length === 0;
         if (show === "favorites") return favoriteSet.has(drink.slug);
@@ -263,7 +267,13 @@ export function HomePage() {
         <p>
           {results.length} drink{results.length === 1 ? "" : "s"}
         </p>
-        <a href={suggestDrinkHref()}>Suggest a drink</a>
+        <div className="result-links">
+          <button type="button" className="text-button" onClick={openGlossary}>
+            Bartender glossary
+          </button>
+          <a href={suggestDrinkHref()}>Suggest a drink</a>
+          <CopyMessageButton text={suggestDrinkBody()} compact />
+        </div>
       </div>
 
       {results.length === 0 ? (
@@ -279,9 +289,12 @@ export function HomePage() {
               Show every drink
             </button>
           ) : (
-            <a className="button" href={suggestDrinkHref()}>
-              Suggest a drink
-            </a>
+            <div className="button-row">
+              <a className="button" href={suggestDrinkHref()}>
+                Suggest a drink
+              </a>
+              <CopyMessageButton text={suggestDrinkBody()} />
+            </div>
           )}
         </div>
       ) : (

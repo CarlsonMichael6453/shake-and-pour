@@ -1,12 +1,15 @@
 import { APP_VERSION } from "../config";
+import { CopyMessageButton } from "../components/CopyMessageButton";
 import { FeedbackForm } from "../components/FeedbackForm";
+import { useGlossary } from "../components/GlossaryDrawer";
 import { useAppState } from "../context/AppState";
-import { suggestDrinkHref } from "../lib/feedback";
+import { suggestDrinkBody, suggestDrinkHref } from "../lib/feedback";
 import { playTimerDone } from "../lib/sound";
 import { usePageTitle } from "../lib/title";
 
 export function AboutPage() {
   const { units, setUnits, sound, setSound, resetProgress } = useAppState();
+  const { openGlossary } = useGlossary();
   usePageTitle("About");
 
   return (
@@ -114,11 +117,22 @@ export function AboutPage() {
       </section>
 
       <section>
+        <h2>Bartender glossary</h2>
+        <p>Dry shake, express a peel, muddle, float — the words recipes use, in plain English.</p>
+        <button type="button" className="button" onClick={openGlossary}>
+          Open the glossary
+        </button>
+      </section>
+
+      <section>
         <h2>Suggest a drink</h2>
         <p>Missing a pour you love? Send the name and we'll know where it came from.</p>
-        <a className="button" href={suggestDrinkHref()}>
-          Suggest a drink
-        </a>
+        <div className="button-row">
+          <a className="button" href={suggestDrinkHref()}>
+            Suggest a drink
+          </a>
+          <CopyMessageButton text={suggestDrinkBody()} />
+        </div>
       </section>
 
       <section>

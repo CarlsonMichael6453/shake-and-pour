@@ -5,14 +5,31 @@ import { matchKind, missingIngredients } from "../lib/matching";
 import type { Drink } from "../types";
 import { FavoriteButton } from "./FavoriteButton";
 
+function needsName(name: string): string {
+  const short = name.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  return short.charAt(0).toLowerCase() + short.slice(1);
+}
+
 export function DrinkCard({ drink }: { drink: Drink }) {
   const { favoriteSet, toggleFavorite, cabinet, cabinetSet } = useAppState();
-  const missing = cabinet.length > 0 ? missingIngredients(drink, cabinetSet).length : null;
+  const missingItems = cabinet.length > 0 ? missingIngredients(drink, cabinetSet) : null;
+  const missing = missingItems == null ? null : missingItems.length;
   const kind = missing == null ? null : matchKind(missing);
+  const need = kind === "close" && missingItems?.[0] ? needsName(missingItems[0].name) : "";
+  const label = [
+    drink.name,
+    drink.style,
+    drink.spiritFamily,
+    drink.method,
+    kind === "ready" ? "Ready in your bar" : "",
+    need ? `Needs ${need}` : "",
+  ]
+    .filter(Boolean)
+    .join(". ");
 
   return (
     <article className="drink-card">
-      <Link to={`/drink/${drink.slug}`} className="drink-card-link">
+      <Link to={`/drink/${drink.slug}`} className="drink-card-link" aria-label={label}>
         <img
           src={drinkThumb(drink)}
           alt=""
@@ -28,10 +45,10 @@ export function DrinkCard({ drink }: { drink: Drink }) {
           </p>
           <h3>{drink.name}</h3>
           <p className="card-meta">
-            {drink.spiritFamily} · {drink.method}
+            {drink.spiritFamily === "Mocktail" ? "Zero-proof" : drink.spiritFamily} · {drink.method}
           </p>
           {kind === "ready" && <p className="match-pill good">Ready in your bar</p>}
-          {kind === "close" && <p className="match-pill close">One ingredient away</p>}
+          {kind === "close" && need && <p className="match-pill close">Needs: {need}</p>}
         </div>
       </Link>
       <FavoriteButton

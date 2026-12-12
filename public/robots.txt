@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carlsonmichael6453.github.io/shake-and-pour/sitemap.xml

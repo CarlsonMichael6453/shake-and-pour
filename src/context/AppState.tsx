@@ -7,11 +7,13 @@ import {
   type ReactNode,
 } from "react";
 import type { CompletionResult, MadeLog, ReviewState, UnitSystem } from "../types";
+import { type ActivityState, recordActivity } from "../lib/activity";
 import { earnedBadgeIds, totalXp, xpGainForNextMake } from "../lib/progress";
 import { setSoundEnabled } from "../lib/sound";
 import {
   REVIEW_INTERVAL_MS,
   clearSavedProgress,
+  loadActivity,
   loadCabinet,
   loadFavorites,
   loadMade,
@@ -19,6 +21,7 @@ import {
   loadSound,
   loadUnits,
   loadWelcomed,
+  saveActivity,
   saveCabinet,
   saveFavorites,
   saveMade,
@@ -47,6 +50,7 @@ interface AppStateValue {
   favoriteSet: Set<string>;
   toggleFavorite: (slug: string) => void;
   made: MadeLog;
+  activity: ActivityState;
   completeDrink: (slug: string) => CompletionResult;
   resetProgress: () => void;
 }
@@ -66,6 +70,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [cabinet, setCabinet] = useState<string[]>(loadCabinet);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [made, setMade] = useState<MadeLog>(loadMade);
+  const [activity, setActivity] = useState<ActivityState>(loadActivity);
   const [review, setReview] = useState<ReviewState>(loadReview);
 
   const setUnits = useCallback((next: UnitSystem) => {
@@ -136,8 +141,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         setReview(nextReview);
         saveReview(nextReview);
       }
+      const nextActivity = recordActivity(activity);
       setMade(nextLog);
       saveMade(nextLog);
+      setActivity(nextActivity);
+      saveActivity(nextActivity);
       return {
         xpGained: xpGainForNextMake(previous),
         totalXp: totalXp(nextLog),
@@ -146,7 +154,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         timesMade: previous + 1,
       };
     },
-    [cabinet, favorites, made, review.lastPromptAt],
+    [activity, cabinet, favorites, made, review.lastPromptAt],
   );
 
   const resetProgress = useCallback(() => {
@@ -154,6 +162,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setCabinet([]);
     setFavorites([]);
     setMade({});
+    setActivity({ dates: [], week: "", weekCount: 0 });
     setReview({ lastPromptAt: null });
   }, []);
 
@@ -175,6 +184,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       favoriteSet: new Set(favorites),
       toggleFavorite,
       made,
+      activity,
       completeDrink,
       resetProgress,
     }),
@@ -193,6 +203,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
       favorites,
       toggleFavorite,
       made,
+      activity,
       completeDrink,
       resetProgress,
     ],

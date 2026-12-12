@@ -101,14 +101,33 @@ export const SPIRIT_FILTERS = [
   "Whiskey",
   "Tequila",
   "Mezcal",
-  "Agave",
   "Rum",
   "Brandy",
   "Wine & beer",
   "Liqueur & amaro",
   "Mixed",
-  "Mocktail",
 ] as const;
+
+/**
+ * Tequila and mezcal both cover drinks filed as Agave (the Oaxaca Old
+ * Fashioned, and anything tagged "agave") so there is no one-drink chip.
+ * Mocktails stay on the style row and the Mocktails-only toggle.
+ */
+export function matchesSpirit(drink: Drink, family: (typeof SPIRIT_FILTERS)[number]): boolean {
+  if (family === "All") return true;
+  if (drink.spiritFamily === family) return true;
+  const agave =
+    drink.spiritFamily === "Agave" || drink.tags.some((tag) => tag.toLowerCase() === "agave");
+  return agave && (family === "Tequila" || family === "Mezcal");
+}
+
+/** The line above a drink's name. Mocktails don't repeat the word twice. */
+export function drinkEyebrow(drink: Pick<Drink, "style" | "spiritFamily" | "filterCategory" | "rank">): string {
+  if (drink.filterCategory === "Mocktail") {
+    return `Mocktail · Zero-proof · #${drink.rank}`;
+  }
+  return `${drink.style} · ${drink.spiritFamily} · #${drink.rank}`;
+}
 
 export const CATEGORY_FILTERS = ["All", "Cocktail", "Highball", "Shot", "Mocktail"] as const;
 

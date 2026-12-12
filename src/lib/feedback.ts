@@ -38,8 +38,8 @@ export function feedbackBody(input: {
   ].join("\n");
 }
 
-export function recipeErrorHref(drinkName: string, slug: string): string {
-  const body = [
+export function recipeErrorBody(drinkName: string, slug: string): string {
+  return [
     "I'd like to report a recipe error.",
     "",
     `Drink: ${drinkName} (${slug})`,
@@ -48,16 +48,23 @@ export function recipeErrorHref(drinkName: string, slug: string): string {
     "",
     deviceDetails(),
   ].join("\n");
-  return mailtoLink(`Recipe error: ${drinkName}`, body);
 }
 
-export function suggestDrinkHref(drinkName?: string): string {
+export function recipeErrorHref(drinkName: string, slug: string): string {
+  return mailtoLink(`Recipe error: ${drinkName}`, recipeErrorBody(drinkName, slug));
+}
+
+export function suggestDrinkBody(drinkName?: string): string {
   const lines = ["I'd like to suggest a drink.", ""];
   if (drinkName) {
     lines.push(`I was looking at: ${drinkName}`, "");
   }
   lines.push("Drink idea:", "", deviceDetails());
-  return mailtoLink("Suggest a drink — Shake & Pour", lines.join("\n"));
+  return lines.join("\n");
+}
+
+export function suggestDrinkHref(drinkName?: string): string {
+  return mailtoLink("Suggest a drink — Shake & Pour", suggestDrinkBody(drinkName));
 }
 
 export async function copyText(text: string): Promise<boolean> {

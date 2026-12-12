@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { EggNote } from "../components/EggNote";
 import { PhotoStage } from "../components/PhotoStage";
@@ -11,6 +11,7 @@ import { measureParts } from "../lib/format";
 import { BADGES, levelFor } from "../lib/progress";
 import { playCheers, playTap } from "../lib/sound";
 import { usePageTitle } from "../lib/title";
+import { useScreenWakeLock } from "../lib/wakeLock";
 import type { CompletionResult } from "../types";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -27,7 +28,9 @@ export function MakePage() {
   const [shaking, setShaking] = useState(false);
   const [result, setResult] = useState<CompletionResult | null>(null);
   const finishing = useRef(false);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   usePageTitle(drink ? `Making ${drink.name}` : "Not on the menu");
+  useScreenWakeLock(Boolean(drink) && result == null);
 
   if (!drink) return <NotFoundPage />;
 
@@ -82,8 +85,34 @@ export function MakePage() {
   const showTimer = drink.timer?.step === step;
   const servings = servingsFor(drink.slug);
 
+  function onTouchStart(event: TouchEvent) {
+    const target = event.target;
+    if (target instanceof Element && target.closest("button, a, input, textarea, summary, label")) {
+      swipe.current = null;
+      return;
+    }
+    const touch = event.changedTouches[0];
+    swipe.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function onTouchEnd(event: TouchEvent) {
+    if (!swipe.current) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipe.current.x;
+    const dy = touch.clientY - swipe.current.y;
+    swipe.current = null;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0 && step < last) {
+      playTap();
+      setStep((current) => current + 1);
+    } else if (dx > 0 && step > 0) {
+      playTap();
+      setStep((current) => current - 1);
+    }
+  }
+
   return (
-    <div className="page make-page">
+    <div className="page make-page" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <header className="make-top">
         <Link to={`/drink/${drink.slug}`}>Close</Link>
         <span>
@@ -103,6 +132,7 @@ export function MakePage() {
         <h1 className="step-text" key={step}>
           {drink.steps[step]}
         </h1>
+        <p className="fine-print swipe-hint">Swipe left or right to change steps.</p>
         {showTimer && drink.timer && (
           <TechniqueTimer
             verb={drink.timer.verb}
