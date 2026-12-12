@@ -1,16 +1,20 @@
 import { Link } from "react-router-dom";
 import { useAppState } from "../context/AppState";
+import { drinksThisWeek, streakLength } from "../lib/activity";
 import { getDrink } from "../lib/catalog";
 import { formatMadeDate } from "../lib/format";
-import { BADGES, earnedBadgeIds, levelFor, madeDrinks, totalXp } from "../lib/progress";
+import { BADGES, badgeProgress, earnedBadgeIds, levelFor, madeDrinks, totalXp } from "../lib/progress";
 import { usePageTitle } from "../lib/title";
 
 export function ProgressPage() {
-  const { made, favorites, cabinet } = useAppState();
+  const { made, favorites, cabinet, activity } = useAppState();
   usePageTitle("Progress");
   const xp = totalXp(made);
   const level = levelFor(xp);
   const earned = new Set(earnedBadgeIds(made, favorites, cabinet));
+  const progress = badgeProgress(made, favorites, cabinet);
+  const streak = streakLength(activity.dates);
+  const weekCount = drinksThisWeek(activity);
   const madeList = madeDrinks(made).sort((a, b) => {
     const aTime = made[a.slug]?.lastMadeAt ?? "";
     const bTime = made[b.slug]?.lastMadeAt ?? "";
@@ -36,6 +40,17 @@ export function ProgressPage() {
         </div>
       </header>
 
+      <div className="stat-row streak-row" aria-label="Streak and this week">
+        <div>
+          <strong>{streak}</strong>
+          <span>Daily streak</span>
+        </div>
+        <div>
+          <strong>{weekCount}</strong>
+          <span>Drinks made this week</span>
+        </div>
+      </div>
+
       <div className="stat-row">
         <div>
           <strong>{madeList.length}</strong>
@@ -59,11 +74,26 @@ export function ProgressPage() {
         <ul className="badge-grid">
           {BADGES.map((badge) => {
             const on = earned.has(badge.id);
+            const item = progress[badge.id] ?? { current: 0, target: 1 };
+            const shown = Math.min(item.current, item.target);
+            const ratio = item.target <= 0 ? 0 : Math.min(1, item.current / item.target);
             return (
               <li key={badge.id} className={on ? "is-on" : ""}>
                 <strong>{badge.name}</strong>
                 <span>{badge.description}</span>
-                <em>{on ? "Unlocked" : "Locked"}</em>
+                <em>{on ? "Unlocked" : `${shown}/${item.target}`}</em>
+                {!on && (
+                  <span
+                    className="badge-progress"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={item.target}
+                    aria-valuenow={shown}
+                    aria-label={`${badge.name}: ${shown} of ${item.target}`}
+                  >
+                    <i style={{ width: `${Math.round(ratio * 100)}%` }} />
+                  </span>
+                )}
               </li>
             );
           })}

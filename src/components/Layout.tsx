@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAppState } from "../context/AppState";
-import { suggestDrinkHref } from "../lib/feedback";
+import { suggestDrinkBody, suggestDrinkHref } from "../lib/feedback";
+import { CopyMessageButton } from "./CopyMessageButton";
+import { GlossaryProvider } from "./GlossaryDrawer";
 import { WelcomeNotice } from "./WelcomeNotice";
 
 const LINKS = [
@@ -26,6 +28,7 @@ export function Layout() {
   }, [menuOpen]);
 
   return (
+    <GlossaryProvider>
     <div className={`app-shell${making ? " is-making" : ""}`}>
       <a className="skip-link" href="#main">
         Skip to content
@@ -76,6 +79,7 @@ export function Layout() {
             <a href={suggestDrinkHref()} onClick={() => setMenuOpen(false)}>
               Suggest a drink
             </a>
+            <CopyMessageButton text={suggestDrinkBody()} />
             <NavLink to="/about" onClick={() => setMenuOpen(false)}>
               About
             </NavLink>
@@ -96,6 +100,7 @@ export function Layout() {
             ))}
             <NavLink to="/feedback">Send feedback</NavLink>
             <a href={suggestDrinkHref()}>Suggest a drink</a>
+            <CopyMessageButton text={suggestDrinkBody()} compact />
           </nav>
         </aside>
         <main id="main">
@@ -117,6 +122,7 @@ export function Layout() {
         ))}
       </nav>
     </div>
+    </GlossaryProvider>
   );
 }
 

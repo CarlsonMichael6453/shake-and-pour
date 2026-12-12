@@ -252,6 +252,11 @@ def main() -> None:
     OUT.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
     print(f"wrote {len(drinks)} drinks to {OUT}")
     print(f"cabinet items {len(CABINET)}, referenced {len(used_ids)}")
+    # The extra mocktails live beside the original 150 and are merged after
+    # this file is written, so a catalog rebuild does not drop them.
+    from add_mocktails import merge_mocktails
+
+    merge_mocktails()
 
 
 if __name__ == "__main__":

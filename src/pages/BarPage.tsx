@@ -13,6 +13,11 @@ export function BarPage() {
   const { cabinet: ownedIds, cabinetSet, toggleCabinet, replaceCabinet } = useAppState();
   const [query, setQuery] = useState("");
   const needle = normalizeSearch(query);
+  // Phones start collapsed so the summary and the jump button stay in reach.
+  const [openGroups, setOpenGroups] = useState<Partial<Record<CabinetGroup, boolean>>>(() => {
+    const narrow = typeof window !== "undefined" && window.matchMedia("(max-width: 759px)").matches;
+    return Object.fromEntries(GROUPS.map((group) => [group, !narrow]));
+  });
   usePageTitle("My Bar");
 
   const grouped = useMemo(() => {
@@ -61,6 +66,15 @@ export function BarPage() {
     );
   }, [close, cabinetSet]);
 
+  const selectedByGroup = useMemo(() => {
+    const counts = new Map<CabinetGroup, number>();
+    for (const group of GROUPS) counts.set(group, 0);
+    for (const item of cabinet) {
+      if (cabinetSet.has(item.id)) counts.set(item.group, (counts.get(item.group) ?? 0) + 1);
+    }
+    return counts;
+  }, [cabinetSet]);
+
   return (
     <div className="page bar-page">
       <header className="page-intro">
@@ -72,19 +86,30 @@ export function BarPage() {
         </p>
       </header>
 
-      <div className="stat-row">
-        <div>
-          <strong>{ready.length}</strong>
-          <span>Ready now</span>
+      <div className="bar-sticky">
+        <div className="stat-row">
+          <div>
+            <strong>{ready.length}</strong>
+            <span>Ready now</span>
+          </div>
+          <div>
+            <strong>{close.length}</strong>
+            <span>One away</span>
+          </div>
+          <div>
+            <strong>{ownedIds.length}</strong>
+            <span>On the shelf</span>
+          </div>
         </div>
-        <div>
-          <strong>{close.length}</strong>
-          <span>One away</span>
-        </div>
-        <div>
-          <strong>{ownedIds.length}</strong>
-          <span>On the shelf</span>
-        </div>
+        {ready.length > 0 && (
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => document.getElementById("ready-now")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            Jump to Ready Now
+          </button>
+        )}
       </div>
 
       <div className="button-row">
@@ -118,26 +143,44 @@ export function BarPage() {
         />
       </label>
 
-      {grouped.map((section) => (
-        <section key={section.group} className="cabinet-group">
-          <h2>{GROUP_LABELS[section.group]}</h2>
-          <ul>
-            {section.items.map((item) => {
-              const on = cabinetSet.has(item.id);
-              return (
-                <li key={item.id}>
-                  <label>
-                    <input type="checkbox" checked={on} onChange={() => toggleCabinet(item.id)} />
-                    <span>{item.name}</span>
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+      {grouped.map((section) => {
+        const selected = selectedByGroup.get(section.group) ?? 0;
+        const expanded = needle !== "" || Boolean(openGroups[section.group]);
+        return (
+          <details
+            key={section.group}
+            className="cabinet-group"
+            open={expanded}
+            onToggle={(event) => {
+              if (needle) return;
+              const isOpen = event.currentTarget.open;
+              setOpenGroups((current) => ({ ...current, [section.group]: isOpen }));
+            }}
+          >
+            <summary>
+              <h2>{GROUP_LABELS[section.group]}</h2>
+              <span className="group-count">
+                {selected} selected
+              </span>
+            </summary>
+            <ul>
+              {section.items.map((item) => {
+                const on = cabinetSet.has(item.id);
+                return (
+                  <li key={item.id}>
+                    <label>
+                      <input type="checkbox" checked={on} onChange={() => toggleCabinet(item.id)} />
+                      <span>{item.name}</span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })}
 
-      <section className="match-section">
+      <section className="match-section" id="ready-now">
         <div className="section-heading">
           <h2>Ready right now</h2>
           <Link to="/">Browse all</Link>

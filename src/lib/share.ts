@@ -12,6 +12,25 @@ export type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
  * Opens the phone's share sheet for a drink. Where there is no share sheet
  * (most computers), the link is copied instead.
  */
+/** Shares the app itself. Computers without a share sheet get the link copied. */
+export async function shareApp(): Promise<ShareOutcome> {
+  const url = `${window.location.origin}${import.meta.env.BASE_URL}`;
+  const payload = {
+    title: "Shake & Pour",
+    text: "Shake & Pour — measured recipes for 180 bar drinks.",
+    url,
+  };
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    try {
+      await navigator.share(payload);
+      return "shared";
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
+    }
+  }
+  return (await copyText(url)) ? "copied" : "failed";
+}
+
 export async function shareDrink(drink: Pick<Drink, "name" | "slug" | "description">): Promise<ShareOutcome> {
   const url = drinkUrl(drink);
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {

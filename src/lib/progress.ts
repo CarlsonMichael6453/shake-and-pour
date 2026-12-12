@@ -7,7 +7,7 @@ export interface Level {
 }
 
 // A first pour of a drink is worth 40 XP and every repeat 10, so the whole
-// book of 150 drinks comes to 6,000 XP. The ladder runs all the way there.
+// book of 180 drinks comes to 7,200 XP. The ladder runs all the way there.
 export const LEVELS: Level[] = [
   { name: "Guest", min: 0 },
   { name: "Barback", min: 40 },
@@ -18,7 +18,7 @@ export const LEVELS: Level[] = [
   { name: "Bar Manager", min: 1400 },
   { name: "Master of the Bar", min: 2400 },
   { name: "Cocktail Legend", min: 4000 },
-  { name: "Keeper of the Whole Book", min: 6000 },
+  { name: "Keeper of the Whole Book", min: 7200 },
 ];
 
 export interface Badge {
@@ -103,31 +103,43 @@ export function levelFor(xp: number): { current: Level; next: Level | null; prog
 
 const AGAVE = new Set(["Tequila", "Mezcal", "Agave"]);
 
-export function earnedBadgeIds(log: MadeLog, favorites: string[], cabinetIds: string[]): string[] {
+export interface BadgeProgress {
+  current: number;
+  target: number;
+}
+
+/** How close each badge is. Locked badges show current/target from this. */
+export function badgeProgress(log: MadeLog, favorites: string[], cabinetIds: string[]): Record<string, BadgeProgress> {
   const made = madeDrinks(log);
-  const ids: string[] = [];
-  if (made.length >= 1) ids.push("first-pour");
-  if (made.filter((drink) => AGAVE.has(drink.spiritFamily)).length >= 3) ids.push("agave-fan");
-  if (made.filter((drink) => drink.method === "Stirred").length >= 5) ids.push("stirred");
-  if (made.length >= 10) ids.push("classics");
-  if (made.filter((drink) => drink.filterCategory === "Mocktail").length >= 5) {
-    ids.push("mocktail-pro");
-  }
-  if (made.filter((drink) => drink.filterCategory === "Highball").length >= 3) {
-    ids.push("highball-regular");
-  }
-  if (made.filter((drink) => drink.category === "tiki").length >= 3) ids.push("tiki-night");
-  if (made.filter((drink) => drink.category === "sour").length >= 3) ids.push("sour-season");
-  if (favorites.length >= 5) ids.push("regulars");
-  if (cabinetIds.length >= STOCKED_BAR_COUNT) ids.push("stocked");
-  if (made.filter((drink) => drink.spiritFamily === "Gin").length >= 5) ids.push("gin-joint");
-  if (made.filter((drink) => drink.spiritFamily === "Whiskey").length >= 5) ids.push("whiskey-row");
-  if (made.filter((drink) => drink.filterCategory === "Shot").length >= 5) ids.push("shot-caller");
-  if (made.filter((drink) => drink.method === "Shaken").length >= 10) ids.push("tin-hands");
-  if (Object.values(log).some((entry) => entry.count >= 5)) ids.push("house-special");
-  if (made.length >= 25) ids.push("twenty-five");
-  if (made.length >= 50) ids.push("fifty");
-  if (made.length >= 100) ids.push("century");
-  if (made.length >= drinks.length) ids.push("whole-book");
-  return ids;
+  const repeat = Object.values(log).reduce((max, entry) => Math.max(max, entry.count), 0);
+  const count = (pick: (drink: Drink) => boolean) => made.filter(pick).length;
+  return {
+    "first-pour": { current: Math.min(made.length, 1), target: 1 },
+    "agave-fan": { current: count((drink) => AGAVE.has(drink.spiritFamily)), target: 3 },
+    stirred: { current: count((drink) => drink.method === "Stirred"), target: 5 },
+    classics: { current: made.length, target: 10 },
+    "mocktail-pro": { current: count((drink) => drink.filterCategory === "Mocktail"), target: 5 },
+    "highball-regular": { current: count((drink) => drink.filterCategory === "Highball"), target: 3 },
+    "tiki-night": { current: count((drink) => drink.category === "tiki"), target: 3 },
+    "sour-season": { current: count((drink) => drink.category === "sour"), target: 3 },
+    regulars: { current: favorites.length, target: 5 },
+    stocked: { current: cabinetIds.length, target: STOCKED_BAR_COUNT },
+    "gin-joint": { current: count((drink) => drink.spiritFamily === "Gin"), target: 5 },
+    "whiskey-row": { current: count((drink) => drink.spiritFamily === "Whiskey"), target: 5 },
+    "shot-caller": { current: count((drink) => drink.filterCategory === "Shot"), target: 5 },
+    "tin-hands": { current: count((drink) => drink.method === "Shaken"), target: 10 },
+    "house-special": { current: repeat, target: 5 },
+    "twenty-five": { current: made.length, target: 25 },
+    fifty: { current: made.length, target: 50 },
+    century: { current: made.length, target: 100 },
+    "whole-book": { current: made.length, target: drinks.length },
+  };
+}
+
+export function earnedBadgeIds(log: MadeLog, favorites: string[], cabinetIds: string[]): string[] {
+  const progress = badgeProgress(log, favorites, cabinetIds);
+  return BADGES.map((badge) => badge.id).filter((id) => {
+    const item = progress[id];
+    return item != null && item.current >= item.target && item.target > 0;
+  });
 }

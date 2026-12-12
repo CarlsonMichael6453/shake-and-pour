@@ -51,10 +51,16 @@ export interface Drink {
   difficulty: Difficulty;
   prepMinutes: number;
   tags: string[];
+  /** True for the colorful drinks meant for kids, not every zero-proof drink. */
+  kidFriendly?: boolean;
+  /** 1 when the drink has only a studio photo. Missing means both shots exist. */
+  photoCount?: 1 | 2;
   ingredients: Ingredient[];
   steps: string[];
   timer: TimerSpec | null;
   tip: string;
+  /** Recipe-specific swaps, written for this drink. */
+  substitutions?: string[];
 }
 
 export interface CabinetItem {

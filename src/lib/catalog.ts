@@ -13,8 +13,14 @@ export function getDrink(slug: string | undefined): Drink | undefined {
   return bySlug.get(slug);
 }
 
-export function drinkImage(drink: Pick<Drink, "rank" | "slug">, shot: 1 | 2): string {
-  return `${import.meta.env.BASE_URL}images/drinks/${drink.rank}-${drink.slug}-${shot}.jpg`;
+/** Drinks with a single studio photo have no bar-scene frame to toggle to. */
+export function drinkPhotoCount(drink: Pick<Drink, "photoCount">): 1 | 2 {
+  return drink.photoCount === 1 ? 1 : 2;
+}
+
+export function drinkImage(drink: Pick<Drink, "rank" | "slug" | "photoCount">, shot: 1 | 2): string {
+  const frame = drinkPhotoCount(drink) === 1 ? 1 : shot;
+  return `${import.meta.env.BASE_URL}images/drinks/${drink.rank}-${drink.slug}-${frame}.jpg`;
 }
 
 /** The small square photo used in drink lists (made by scripts/make_thumbs.py). */
@@ -63,6 +69,8 @@ const searchIndex = new Map(
         drink.description,
         drink.glassware,
         ...drink.tags,
+        ...(drink.kidFriendly ? ["kid friendly"] : []),
+        ...(drink.substitutions ?? []),
         ...drink.ingredients.map((item) => item.name),
       ].join(" "),
     ),
@@ -101,14 +109,33 @@ export const SPIRIT_FILTERS = [
   "Whiskey",
   "Tequila",
   "Mezcal",
-  "Agave",
   "Rum",
   "Brandy",
   "Wine & beer",
   "Liqueur & amaro",
   "Mixed",
-  "Mocktail",
 ] as const;
+
+/**
+ * Tequila and mezcal both cover drinks filed as Agave (the Oaxaca Old
+ * Fashioned, and anything tagged "agave") so there is no one-drink chip.
+ * Mocktails stay on the style row and the Mocktails-only toggle.
+ */
+export function matchesSpirit(drink: Drink, family: (typeof SPIRIT_FILTERS)[number]): boolean {
+  if (family === "All") return true;
+  if (drink.spiritFamily === family) return true;
+  const agave =
+    drink.spiritFamily === "Agave" || drink.tags.some((tag) => tag.toLowerCase() === "agave");
+  return agave && (family === "Tequila" || family === "Mezcal");
+}
+
+/** The line above a drink's name. Mocktails don't repeat the word twice. */
+export function drinkEyebrow(drink: Pick<Drink, "style" | "spiritFamily" | "filterCategory" | "rank">): string {
+  if (drink.filterCategory === "Mocktail") {
+    return `Mocktail · Zero-proof · #${drink.rank}`;
+  }
+  return `${drink.style} · ${drink.spiritFamily} · #${drink.rank}`;
+}
 
 export const CATEGORY_FILTERS = ["All", "Cocktail", "Highball", "Shot", "Mocktail"] as const;
 

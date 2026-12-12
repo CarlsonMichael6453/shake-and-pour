@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { APP_VERSION } from "../config";
 import { copyText, feedbackBody, mailtoLink } from "../lib/feedback";
 
@@ -8,6 +8,12 @@ export function FeedbackForm() {
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    if (!notice) return;
+    const id = window.setTimeout(() => setNotice(""), 3000);
+    return () => window.clearTimeout(id);
+  }, [notice]);
 
   function compose() {
     if (!sentiment) return null;
@@ -32,7 +38,7 @@ export function FeedbackForm() {
       return;
     }
     const ok = await copyText(body);
-    setNotice(ok ? "Feedback text copied." : "Couldn't copy. You can select the note and copy it yourself.");
+    setNotice(ok ? "Copied" : "Couldn't copy. You can select the note and copy it yourself.");
   }
 
   return (
@@ -106,7 +112,7 @@ export function FeedbackForm() {
       </p>
 
       {notice && (
-        <p className="form-notice" role="status">
+        <p className="toast" role="status">
           {notice}
         </p>
       )}

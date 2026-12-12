@@ -1,3 +1,4 @@
+import { EMPTY_ACTIVITY, type ActivityState } from "./activity";
 import type { MadeLog, ReviewState, UnitSystem } from "../types";
 
 const KEYS = {
@@ -8,6 +9,7 @@ const KEYS = {
   favorites: "shake-pour:favorites",
   made: "shake-pour:made",
   review: "shake-pour:review",
+  activity: "shake-pour:activity",
 } as const;
 
 function readRaw(key: string): unknown {
@@ -106,11 +108,30 @@ export function saveReview(state: ReviewState) {
   writeRaw(KEYS.review, state);
 }
 
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+export function loadActivity(): ActivityState {
+  const value = readRaw(KEYS.activity);
+  if (!value || typeof value !== "object") return { ...EMPTY_ACTIVITY };
+  const record = value as Partial<ActivityState>;
+  const dates = Array.isArray(record.dates)
+    ? record.dates.filter((item): item is string => typeof item === "string" && DAY.test(item))
+    : [];
+  const week = typeof record.week === "string" ? record.week : "";
+  const weekCount =
+    typeof record.weekCount === "number" && record.weekCount > 0 ? Math.floor(record.weekCount) : 0;
+  return { dates, week, weekCount };
+}
+
+export function saveActivity(state: ActivityState) {
+  writeRaw(KEYS.activity, state);
+}
+
 export function clearSavedProgress() {
   // Settings (units and sound) and the first-visit notice are not progress,
   // so Reset leaves them alone.
   try {
-    [KEYS.cabinet, KEYS.favorites, KEYS.made, KEYS.review].forEach((key) =>
+    [KEYS.cabinet, KEYS.favorites, KEYS.made, KEYS.review, KEYS.activity].forEach((key) =>
       localStorage.removeItem(key),
     );
   } catch {

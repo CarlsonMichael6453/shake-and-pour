@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { CopyMessageButton } from "../components/CopyMessageButton";
 import { EggNote } from "../components/EggNote";
 import { FavoriteButton } from "../components/FavoriteButton";
+import { useGlossary } from "../components/GlossaryDrawer";
 import { PhotoStage } from "../components/PhotoStage";
 import { ServingsPicker } from "../components/ServingsPicker";
 import { ShareButton } from "../components/ShareButton";
 import { useAppState } from "../context/AppState";
-import { getDrink, usesRawEgg } from "../lib/catalog";
-import { recipeErrorHref, suggestDrinkHref } from "../lib/feedback";
+import { drinkEyebrow, getDrink, usesRawEgg } from "../lib/catalog";
+import { recipeErrorBody, recipeErrorHref, suggestDrinkBody, suggestDrinkHref } from "../lib/feedback";
 import { measureParts } from "../lib/format";
 import { isAvailable, missingIngredients } from "../lib/matching";
+import { swapTips } from "../lib/substitutions";
 import { usePageTitle } from "../lib/title";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -17,10 +20,13 @@ export function DrinkPage() {
   const { slug } = useParams();
   const drink = getDrink(slug);
   const { units, favoriteSet, toggleFavorite, cabinet, cabinetSet, servingsFor } = useAppState();
+  const { openGlossary } = useGlossary();
   const [shot, setShot] = useState<1 | 2>(1);
   usePageTitle(drink ? drink.name : "Not on the menu");
 
   if (!drink) return <NotFoundPage />;
+
+  const swaps = swapTips(drink);
 
   const missing = missingIngredients(drink, cabinetSet);
   const showMatch = cabinet.length > 0;
@@ -41,9 +47,7 @@ export function DrinkPage() {
         <div className="drink-copy">
           <div className="title-row">
             <div>
-              <p className="eyebrow">
-                {drink.style} · {drink.spiritFamily} · #{drink.rank}
-              </p>
+              <p className="eyebrow">{drinkEyebrow(drink)}</p>
               <h1>{drink.name}</h1>
             </div>
             <FavoriteButton
@@ -59,6 +63,7 @@ export function DrinkPage() {
             </Link>
             <ShareButton drink={drink} />
           </div>
+          {drink.kidFriendly && <p className="match-pill kid">Kid-friendly</p>}
           <ul className="meta-row">
             <li>{drink.method}</li>
             <li>{drink.difficulty}</li>
@@ -133,16 +138,42 @@ export function DrinkPage() {
             <p>{drink.tip}</p>
           </aside>
 
-          <div className="button-row drink-actions">
+          {swaps.length > 0 && (
+            <aside className="swaps">
+              <p className="eyebrow">If you're new to this</p>
+              <ul>
+                {swaps.map((tip) => (
+                  <li key={tip.id}>
+                    <strong>{tip.title}</strong>
+                    <span>{tip.body}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
+          <p>
+            <button type="button" className="text-button" onClick={openGlossary}>
+              Bartender glossary
+            </button>
+          </p>
+
+          <div className="drink-actions">
             <Link to={`/make/${drink.slug}`} className="button">
               Make it now
             </Link>
-            <a className="button button-ghost" href={recipeErrorHref(drink.name, drink.slug)}>
-              Report a recipe error
-            </a>
-            <a className="button button-ghost" href={suggestDrinkHref(drink.name)}>
-              Suggest a drink
-            </a>
+            <div className="mail-pair">
+              <a className="button button-ghost" href={recipeErrorHref(drink.name, drink.slug)}>
+                Report a recipe error
+              </a>
+              <CopyMessageButton text={recipeErrorBody(drink.name, drink.slug)} />
+            </div>
+            <div className="mail-pair">
+              <a className="button button-ghost" href={suggestDrinkHref(drink.name)}>
+                Suggest a drink
+              </a>
+              <CopyMessageButton text={suggestDrinkBody(drink.name)} />
+            </div>
           </div>
         </div>
       </div>
