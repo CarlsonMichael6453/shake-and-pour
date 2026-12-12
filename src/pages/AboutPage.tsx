@@ -2,9 +2,12 @@ import { APP_VERSION } from "../config";
 import { FeedbackForm } from "../components/FeedbackForm";
 import { useAppState } from "../context/AppState";
 import { suggestDrinkHref } from "../lib/feedback";
+import { playTimerDone } from "../lib/sound";
+import { usePageTitle } from "../lib/title";
 
 export function AboutPage() {
-  const { units, setUnits, resetProgress } = useAppState();
+  const { units, setUnits, sound, setSound, resetProgress } = useAppState();
+  usePageTitle("About");
 
   return (
     <div className="page about-page">
@@ -42,10 +45,28 @@ export function AboutPage() {
             <span className={units === "ml" ? "is-on" : ""}>ml</span>
           </button>
         </div>
-        <p>
-          Favorites, drinks you've made, badges, and your bar stay on this device. Nothing is sent
-          to a server.
-        </p>
+        <div className="setting-row">
+          <div>
+            <h3>Sound</h3>
+            <p>A shaker rattle while you shake, a chime when a timer ends, and a clink when you finish a drink.</p>
+          </div>
+          <button
+            type="button"
+            className="unit-toggle"
+            role="switch"
+            aria-checked={sound}
+            aria-label="Sound effects"
+            onClick={() => {
+              const next = !sound;
+              setSound(next);
+              // Play the chime so they hear what "on" sounds like.
+              if (next) playTimerDone();
+            }}
+          >
+            <span className={sound ? "is-on" : ""}>on</span>
+            <span className={sound ? "" : "is-on"}>off</span>
+          </button>
+        </div>
         <button
           type="button"
           className="button button-ghost"
@@ -57,6 +78,31 @@ export function AboutPage() {
         >
           Reset saved progress
         </button>
+      </section>
+
+      <section className="prose">
+        <h2>Drink responsibly</h2>
+        <p>
+          Shake & Pour is for adults of legal drinking age where they live. Know your limit, never
+          drink and drive, and skip alcohol if you're pregnant or it doesn't mix with your
+          medication.
+        </p>
+        <p>
+          Not drinking tonight? Tap <strong>Mocktails only</strong> on Discover for the alcohol-free
+          list.
+        </p>
+      </section>
+
+      <section className="prose">
+        <h2>Privacy</h2>
+        <p>
+          No account, no ads, and no tracking. Your favorites, the drinks you've made, your badges,
+          and your bar are saved on this device only, and nothing about you is sent to a server.
+        </p>
+        <p>
+          The only time anything leaves your device is when you choose to send feedback, which
+          opens a message in your own email app for you to send.
+        </p>
       </section>
 
       <section>

@@ -71,7 +71,7 @@ add(
     minutes=4,
     family="Gin",
     tags=["Citrus", "Herbal", "Tart"],
-    timer={"step": 1, "verb": "shake", "seconds": 12},
+    timer={"step": 2, "verb": "shake", "seconds": 12},
     tip="Harry Craddock's note still holds: four of these and you will be revived. The absinthe is a dash or a rinse, not a pour.",
     ingredients=[
         ing("gin", "Gin", 0.75),
@@ -1036,7 +1036,7 @@ add(
     minutes=5,
     family="Whiskey",
     tags=["Minty", "Spirit-Forward", "Sweet"],
-    timer={"step": 1, "verb": "muddle", "seconds": 8},
+    timer={"step": 0, "verb": "muddle", "seconds": 8},
     tip="A julep cup is traditional, but a rocks glass works. Keep adding crushed ice as it settles. The mint garnish should be big enough to bump your nose.",
     ingredients=[
         ing("mint", "Fresh mint leaves", label="8 leaves"),

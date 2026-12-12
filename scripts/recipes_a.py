@@ -716,7 +716,7 @@ add(
     minutes=4,
     family="Vodka",
     tags=["Spirit-Forward"],
-    timer={"step": 1, "verb": "stir", "seconds": 20},
+    timer={"step": 2, "verb": "stir", "seconds": 20},
     tip="Because vodka has less aroma than gin, a lemon twist does more work here than an olive. Keep the vermouth cold.",
     ingredients=[
         ing("vodka", "Vodka", 2.5),
@@ -740,7 +740,7 @@ add(
     minutes=4,
     family="Gin",
     tags=["Citrus", "Floral", "Sweet"],
-    timer={"step": 1, "verb": "shake", "seconds": 12},
+    timer={"step": 2, "verb": "shake", "seconds": 12},
     tip="Stir honey with an equal amount of warm water first. Cold honey won't blend and leaves a slick at the bottom of the tin.",
     ingredients=[
         ing("gin", "Gin", 2),
@@ -861,7 +861,7 @@ add(
     minutes=4,
     family="Mezcal",
     tags=["Smoky", "Citrus", "Tart"],
-    timer={"step": 1, "verb": "shake", "seconds": 12},
+    timer={"step": 2, "verb": "shake", "seconds": 12},
     tip="A joven or espadín mezcal is smoky enough. A very heavy mezcal can cover the lime, so don't reach for the peatiest bottle first.",
     ingredients=[
         ing("mezcal", "Mezcal", 2),
@@ -965,7 +965,7 @@ add(
     minutes=6,
     family="Brandy",
     tags=["Citrus", "Spirit-Forward", "Sweet"],
-    timer={"step": 2, "verb": "shake", "seconds": 12},
+    timer={"step": 3, "verb": "shake", "seconds": 12},
     tip="The long lemon peel should line the inside of the glass like a spiral. Joseph Santini's 1850s New Orleans drink is the ancestor of the Sidecar.",
     ingredients=[
         ing("cognac", "Cognac", 2),
@@ -1218,7 +1218,7 @@ add(
     minutes=4,
     family="Brandy",
     tags=["Citrus", "Spirit-Forward", "Tart"],
-    timer={"step": 1, "verb": "shake", "seconds": 12},
+    timer={"step": 2, "verb": "shake", "seconds": 12},
     tip="A sugar rim is traditional and optional. If you use one, rim only half the glass so the cognac still tastes dry.",
     ingredients=[
         ing("cognac", "Cognac", 2),
@@ -1244,7 +1244,7 @@ add(
     minutes=4,
     family="Gin",
     tags=["Minty", "Citrus", "Refreshing"],
-    timer={"step": 1, "verb": "shake", "seconds": 12},
+    timer={"step": 2, "verb": "shake", "seconds": 12},
     tip="Think of it as a Mojito strained into a coupe. Shake hard enough to extract the mint, then double-strain so no flecks end up in the glass.",
     ingredients=[
         ing("gin", "Gin", 2),

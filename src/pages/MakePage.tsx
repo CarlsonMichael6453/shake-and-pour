@@ -1,30 +1,40 @@
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { EggNote } from "../components/EggNote";
 import { PhotoStage } from "../components/PhotoStage";
 import { ReviewPrompt } from "../components/ReviewPrompt";
+import { ServingsPicker } from "../components/ServingsPicker";
 import { TechniqueTimer } from "../components/TechniqueTimer";
 import { useAppState } from "../context/AppState";
-import { getDrink } from "../lib/catalog";
-import { formatMeasure } from "../lib/format";
-import { BADGES } from "../lib/progress";
+import { getDrink, usesRawEgg } from "../lib/catalog";
+import { measureParts } from "../lib/format";
+import { BADGES, levelFor } from "../lib/progress";
+import { playCheers, playTap } from "../lib/sound";
+import { usePageTitle } from "../lib/title";
 import type { CompletionResult } from "../types";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function MakePage() {
   const { slug } = useParams();
   const drink = getDrink(slug);
-  const { units, completeDrink } = useAppState();
+  const { units, completeDrink, servingsFor } = useAppState();
   const [shot, setShot] = useState<1 | 2>(1);
   const [step, setStep] = useState(0);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
+  // The checklist starts open and then stays the way you leave it, instead
+  // of snapping shut on every new step.
+  const [listOpen, setListOpen] = useState(true);
   const [shaking, setShaking] = useState(false);
   const [result, setResult] = useState<CompletionResult | null>(null);
   const finishing = useRef(false);
+  usePageTitle(drink ? `Making ${drink.name}` : "Not on the menu");
 
   if (!drink) return <NotFoundPage />;
 
   if (result) {
     const badges = BADGES.filter((badge) => result.newBadgeIds.includes(badge.id));
+    const level = levelFor(result.totalXp);
+    const leveledUp = levelFor(result.totalXp - result.xpGained).current.name !== level.current.name;
     return (
       <div className="page cheers-page">
         <div className="confetti" aria-hidden="true">
@@ -39,6 +49,11 @@ export function MakePage() {
           {result.timesMade > 1 ? ` — pour number ${result.timesMade}.` : " is yours."}
         </p>
         <p className="xp-gain">+{result.xpGained} XP</p>
+        {leveledUp && (
+          <p className="level-up">
+            New level: <strong>{level.current.name}</strong>
+          </p>
+        )}
         {badges.length > 0 && (
           <ul className="new-badges">
             {badges.map((badge) => (
@@ -65,6 +80,7 @@ export function MakePage() {
   const last = drink.steps.length - 1;
   const readyCount = drink.ingredients.filter((_, index) => checked[index]).length;
   const showTimer = drink.timer?.step === step;
+  const servings = servingsFor(drink.slug);
 
   return (
     <div className="page make-page">
@@ -73,9 +89,6 @@ export function MakePage() {
         <span>
           Step {step + 1} of {drink.steps.length}
         </span>
-        <button type="button" onClick={() => setShot((current) => (current === 1 ? 2 : 1))}>
-          {shot === 1 ? "Bar scene" : "Studio"}
-        </button>
       </header>
       <PhotoStage
         drink={drink}
@@ -83,11 +96,13 @@ export function MakePage() {
         shaking={shaking && drink.timer?.verb === "shake"}
         onToggle={() => setShot((current) => (current === 1 ? 2 : 1))}
       />
-      <div className="step-card" key={step}>
+      <div className="step-card">
         <p className="eyebrow">
           {drink.method} · {drink.glassware}
         </p>
-        <h1>{drink.steps[step]}</h1>
+        <h1 className="step-text" key={step}>
+          {drink.steps[step]}
+        </h1>
         {showTimer && drink.timer && (
           <TechniqueTimer
             verb={drink.timer.verb}
@@ -95,41 +110,68 @@ export function MakePage() {
             onRunningChange={setShaking}
           />
         )}
-        <details className="mise" open={step === 0}>
+        <details
+          className="mise"
+          open={listOpen}
+          onToggle={(event) => setListOpen(event.currentTarget.open)}
+        >
           <summary>
             Ingredients {readyCount}/{drink.ingredients.length}
+            {servings > 1 ? ` · for ${servings} drinks` : ""}
           </summary>
+          <ServingsPicker slug={drink.slug} />
           <ul>
-            {drink.ingredients.map((ingredient, index) => (
-              <li key={`${ingredient.name}-${index}`}>
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={Boolean(checked[index])}
-                    onChange={() =>
-                      setChecked((current) => ({ ...current, [index]: !current[index] }))
-                    }
-                  />
-                  <span>
-                    {ingredient.oz != null && (
-                      <strong>{formatMeasure(ingredient.oz, null, units)} </strong>
-                    )}
-                    {ingredient.name}
-                    {ingredient.label ? ` · ${ingredient.label}` : ""}
-                    {ingredient.optional ? " (optional)" : ""}
-                  </span>
-                </label>
-              </li>
-            ))}
+            {drink.ingredients.map((ingredient, index) => {
+              const { measure, note } = measureParts(ingredient, units, servings);
+              // Poured amounts lead in bold; counted or loose ones ("2 dashes",
+              // "to top") follow the name.
+              const poured = ingredient.oz != null;
+              const after = poured ? note : measure;
+              return (
+                <li key={`${ingredient.name}-${index}`}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(checked[index])}
+                      onChange={() =>
+                        setChecked((current) => ({ ...current, [index]: !current[index] }))
+                      }
+                    />
+                    <span>
+                      {poured && measure && <strong>{measure} </strong>}
+                      {ingredient.name}
+                      {after ? ` · ${after}` : ""}
+                      {ingredient.optional ? " (optional)" : ""}
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
           </ul>
+          {usesRawEgg(drink) && <EggNote />}
         </details>
       </div>
       <footer className="make-nav">
-        <button type="button" className="button button-ghost" disabled={step === 0} onClick={() => setStep((current) => current - 1)}>
+        <button
+          type="button"
+          className="button button-ghost"
+          disabled={step === 0}
+          onClick={() => {
+            playTap();
+            setStep((current) => current - 1);
+          }}
+        >
           Back
         </button>
         {step < last ? (
-          <button type="button" className="button" onClick={() => setStep((current) => current + 1)}>
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              playTap();
+              setStep((current) => current + 1);
+            }}
+          >
             Next step
           </button>
         ) : (
@@ -139,6 +181,7 @@ export function MakePage() {
             onClick={() => {
               if (finishing.current) return;
               finishing.current = true;
+              playCheers();
               setResult(completeDrink(drink.slug));
             }}
           >

@@ -105,6 +105,11 @@ export function FeedbackForm() {
         opens your email app.
       </p>
 
+      {notice && (
+        <p className="form-notice" role="status">
+          {notice}
+        </p>
+      )}
       <div className="button-row">
         <button type="submit" className="button">
           Send feedback
@@ -113,7 +118,6 @@ export function FeedbackForm() {
           Copy feedback text
         </button>
       </div>
-      {notice && <p className="form-notice">{notice}</p>}
     </form>
   );
 }

@@ -6,13 +6,19 @@ export interface Level {
   min: number;
 }
 
+// A first pour of a drink is worth 40 XP and every repeat 10, so the whole
+// book of 150 drinks comes to 6,000 XP. The ladder runs all the way there.
 export const LEVELS: Level[] = [
   { name: "Guest", min: 0 },
   { name: "Barback", min: 40 },
   { name: "Shaker", min: 120 },
   { name: "Bartender", min: 280 },
   { name: "Head Bartender", min: 400 },
-  { name: "Master of the Bar", min: 800 },
+  { name: "Mixologist", min: 800 },
+  { name: "Bar Manager", min: 1400 },
+  { name: "Master of the Bar", min: 2400 },
+  { name: "Cocktail Legend", min: 4000 },
+  { name: "Keeper of the Whole Book", min: 6000 },
 ];
 
 export interface Badge {
@@ -20,6 +26,9 @@ export interface Badge {
   name: string;
   description: string;
 }
+
+/** How many bottles the Stocked Bar badge asks for: the starter bar and then some. */
+export const STOCKED_BAR_COUNT = 25;
 
 export const BADGES: Badge[] = [
   { id: "first-pour", name: "First Pour", description: "Make your first drink." },
@@ -39,7 +48,24 @@ export const BADGES: Badge[] = [
   { id: "tiki-night", name: "Tiki Night", description: "Make 3 different tiki drinks." },
   { id: "sour-season", name: "Sour Season", description: "Make 3 different sours." },
   { id: "regulars", name: "Regulars List", description: "Save 5 favorites." },
-  { id: "stocked", name: "Stocked Bar", description: "Check off 12 bottles and mixers." },
+  {
+    id: "stocked",
+    name: "Stocked Bar",
+    description: `Check off ${STOCKED_BAR_COUNT} bottles and mixers.`,
+  },
+  { id: "gin-joint", name: "Gin Joint", description: "Make 5 different gin drinks." },
+  { id: "whiskey-row", name: "Whiskey Row", description: "Make 5 different whiskey drinks." },
+  { id: "shot-caller", name: "Shot Caller", description: "Make 5 different shots." },
+  { id: "tin-hands", name: "Tin Hands", description: "Make 10 different shaken drinks." },
+  { id: "house-special", name: "House Special", description: "Make the same drink 5 times." },
+  { id: "twenty-five", name: "25 and Counting", description: "Make 25 different drinks." },
+  { id: "fifty", name: "Fifty Pours", description: "Make 50 different drinks." },
+  { id: "century", name: "Century Club", description: "Make 100 different drinks." },
+  {
+    id: "whole-book",
+    name: "The Whole Book",
+    description: `Make all ${drinks.length} drinks.`,
+  },
 ];
 
 const drinkBySlug = new Map(drinks.map((drink) => [drink.slug, drink]));
@@ -93,6 +119,15 @@ export function earnedBadgeIds(log: MadeLog, favorites: string[], cabinetIds: st
   if (made.filter((drink) => drink.category === "tiki").length >= 3) ids.push("tiki-night");
   if (made.filter((drink) => drink.category === "sour").length >= 3) ids.push("sour-season");
   if (favorites.length >= 5) ids.push("regulars");
-  if (cabinetIds.length >= 12) ids.push("stocked");
+  if (cabinetIds.length >= STOCKED_BAR_COUNT) ids.push("stocked");
+  if (made.filter((drink) => drink.spiritFamily === "Gin").length >= 5) ids.push("gin-joint");
+  if (made.filter((drink) => drink.spiritFamily === "Whiskey").length >= 5) ids.push("whiskey-row");
+  if (made.filter((drink) => drink.filterCategory === "Shot").length >= 5) ids.push("shot-caller");
+  if (made.filter((drink) => drink.method === "Shaken").length >= 10) ids.push("tin-hands");
+  if (Object.values(log).some((entry) => entry.count >= 5)) ids.push("house-special");
+  if (made.length >= 25) ids.push("twenty-five");
+  if (made.length >= 50) ids.push("fifty");
+  if (made.length >= 100) ids.push("century");
+  if (made.length >= drinks.length) ids.push("whole-book");
   return ids;
 }

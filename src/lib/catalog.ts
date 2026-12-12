@@ -17,6 +17,16 @@ export function drinkImage(drink: Pick<Drink, "rank" | "slug">, shot: 1 | 2): st
   return `${import.meta.env.BASE_URL}images/drinks/${drink.rank}-${drink.slug}-${shot}.jpg`;
 }
 
+/** The small square photo used in drink lists (made by scripts/make_thumbs.py). */
+export function drinkThumb(drink: Pick<Drink, "rank" | "slug">): string {
+  return `${import.meta.env.BASE_URL}images/thumbs/${drink.rank}-${drink.slug}-1.jpg`;
+}
+
+/** True when the recipe calls for raw egg white, so the page can say so. */
+export function usesRawEgg(drink: Pick<Drink, "ingredients">): boolean {
+  return drink.ingredients.some((ingredient) => ingredient.id === "egg-white");
+}
+
 export function drinkOfTheDay(date = new Date()): Drink {
   const start = Date.UTC(date.getFullYear(), 0, 0);
   const today = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
@@ -25,29 +35,63 @@ export function drinkOfTheDay(date = new Date()): Drink {
   return ranked[day % ranked.length];
 }
 
+/**
+ * Lowercases and strips accents and punctuation so "pina colada" finds
+ * "Piña Colada" and "bees knees" finds "Bee's Knees".
+ */
+export function normalizeSearch(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['\u2018\u2019`]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 const searchIndex = new Map(
   drinks.map((drink) => [
     drink.slug,
-    [
-      drink.name,
-      drink.baseSpirit,
-      drink.spiritFamily,
-      drink.style,
-      drink.method,
-      drink.description,
-      drink.glassware,
-      ...drink.tags,
-      ...drink.ingredients.map((item) => item.name),
-    ]
-      .join(" ")
-      .toLowerCase(),
+    normalizeSearch(
+      [
+        drink.name,
+        drink.slug,
+        drink.baseSpirit,
+        drink.spiritFamily,
+        drink.style,
+        drink.method,
+        drink.description,
+        drink.glassware,
+        ...drink.tags,
+        ...drink.ingredients.map((item) => item.name),
+      ].join(" "),
+    ),
   ]),
 );
 
+const nameWords = new Map(
+  drinks.map((drink) => [drink.slug, normalizeSearch(drink.name).split(" ")]),
+);
+// Names with the spaces and punctuation squeezed out, so "b52" finds "B-52"
+// and "holdup" finds "East 8 Hold-Up".
+const squeezedNames = new Map(
+  drinks.map((drink) => [drink.slug, normalizeSearch(drink.name).replace(/ /g, "")]),
+);
+
 export function matchesQuery(drink: Drink, query: string): boolean {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return true;
-  return searchIndex.get(drink.slug)?.includes(needle) ?? false;
+  const words = normalizeSearch(query).split(" ").filter(Boolean);
+  if (words.length === 0) return true;
+  const haystack = searchIndex.get(drink.slug);
+  if (!haystack) return false;
+  const inName = nameWords.get(drink.slug) ?? [];
+  // Every word has to appear, in any order. A single letter is too vague to
+  // look for everywhere, so it has to start a word of the name ("g&t").
+  const allFound = words.every((word) =>
+    word.length === 1 ? inName.some((part) => part.startsWith(word)) : haystack.includes(word),
+  );
+  if (allFound) return true;
+  const squeezed = words.join("");
+  return squeezed.length >= 3 && (squeezedNames.get(drink.slug)?.includes(squeezed) ?? false);
 }
 
 export const SPIRIT_FILTERS = [

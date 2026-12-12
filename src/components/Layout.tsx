@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAppState } from "../context/AppState";
 import { suggestDrinkHref } from "../lib/feedback";
+import { WelcomeNotice } from "./WelcomeNotice";
 
 const LINKS = [
   { to: "/", label: "Discover", end: true, icon: "compass" },
@@ -14,6 +15,15 @@ export function Layout() {
   const { units, setUnits } = useAppState();
   const [menuOpen, setMenuOpen] = useState(false);
   const making = useLocation().pathname.startsWith("/make");
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <div className={`app-shell${making ? " is-making" : ""}`}>
@@ -63,7 +73,9 @@ export function Layout() {
             <NavLink to="/feedback" onClick={() => setMenuOpen(false)}>
               Send feedback
             </NavLink>
-            <a href={suggestDrinkHref()}>Suggest a drink</a>
+            <a href={suggestDrinkHref()} onClick={() => setMenuOpen(false)}>
+              Suggest a drink
+            </a>
             <NavLink to="/about" onClick={() => setMenuOpen(false)}>
               About
             </NavLink>
@@ -86,8 +98,16 @@ export function Layout() {
             <a href={suggestDrinkHref()}>Suggest a drink</a>
           </nav>
         </aside>
-        <main id="main">{<Outlet />}</main>
+        <main id="main">
+          <Outlet />
+          {!making && (
+            <p className="site-note">
+              Please drink responsibly. Shake &amp; Pour is for adults of legal drinking age.
+            </p>
+          )}
+        </main>
       </div>
+      <WelcomeNotice />
       <nav className="tabbar" aria-label="Primary">
         {LINKS.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end}>

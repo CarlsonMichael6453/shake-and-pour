@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
+import { usePageTitle } from "../lib/title";
 
 export function NotFoundPage() {
+  usePageTitle("Not on the menu");
   return (
     <div className="page empty-state">
       <h1>That glass isn't on the menu.</h1>

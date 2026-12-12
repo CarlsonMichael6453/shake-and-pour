@@ -23,3 +23,27 @@ npm run preview
 ## Deploy
 
 Merging to `main` runs `.github/workflows/deploy.yml` and publishes to [https://carlsonmichael6453.github.io/shake-and-pour/](https://carlsonmichael6453.github.io/shake-and-pour/).
+
+The build also writes one small page per drink (`dist/drink/<slug>/index.html` and `dist/make/<slug>/index.html`), so a shared link opens with a normal "200 OK" and shows the drink's own name, description and photo in link previews. `scripts/static-pages.mjs` does this, called from `vite.config.ts`.
+
+Link previews need the full site address. It is set as `SITE_URL` at the top of `vite.config.ts`. If the app moves to its own domain, change it there or build with `SITE_URL=https://example.com/ npm run build`, and change `base` in the same file to match.
+
+## Photos
+
+Each drink has two 1024 px photos in `public/images/drinks/`. Drink lists use a smaller 480 px copy of the first one from `public/images/thumbs/`, which is about a fifth of the download. After adding or changing a photo, remake the small copies:
+
+```bash
+pip install pillow
+python3 scripts/make_thumbs.py
+```
+
+## Fonts
+
+Fraunces and Outfit are served from `src/fonts/` (SIL Open Font License, see `src/fonts/LICENSE.txt`), so the app makes no request to any other site and works offline from the first visit.
+
+## Phone features
+
+- **Shake for a surprise** listens to the phone's motion sensor (`src/lib/motion.ts`). iPhones ask for permission the first time the button is tapped.
+- **Share** on a drink opens the phone's share sheet, or copies the link on a computer (`src/lib/share.ts`).
+- **Sound** is made in code with the Web Audio API (`src/lib/sound.ts`), so there are no sound files. It can be switched off under About.
+

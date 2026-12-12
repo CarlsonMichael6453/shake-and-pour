@@ -3019,7 +3019,7 @@
         "Garnish with a lemon twist or an olive."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "stir",
         "seconds": 20
       },
@@ -3093,7 +3093,7 @@
         "Garnish with a lemon twist, or leave it plain."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "shake",
         "seconds": 12
       },
@@ -3477,7 +3477,7 @@
         "Garnish with a lime wheel."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "shake",
         "seconds": 12
       },
@@ -3822,7 +3822,7 @@
         "Strain carefully into the prepared glass so the sugar rim stays dry."
       ],
       "timer": {
-        "step": 2,
+        "step": 3,
         "verb": "shake",
         "seconds": 12
       },
@@ -4613,7 +4613,7 @@
         "Garnish with an orange twist."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "shake",
         "seconds": 12
       },
@@ -4696,7 +4696,7 @@
         "Float a single mint leaf."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "shake",
         "seconds": 12
       },
@@ -5044,7 +5044,7 @@
         "Serve with no garnish."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "shake",
         "seconds": 12
       },
@@ -8146,7 +8146,7 @@
         "Slap a big mint bouquet, plant it beside a straw, and serve."
       ],
       "timer": {
-        "step": 1,
+        "step": 0,
         "verb": "muddle",
         "seconds": 8
       },
@@ -9705,7 +9705,7 @@
         "Grate a little orange zest or float three beans if you want a garnish."
       ],
       "timer": {
-        "step": 1,
+        "step": 2,
         "verb": "shake",
         "seconds": 12
       },

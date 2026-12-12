@@ -1,6 +1,7 @@
 """Merge the source drink list with bartender recipes into src/data/catalog.json."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -54,6 +55,14 @@ FAMILIES = {
     "Mocktail",
 }
 VERBS = {"shake", "stir", "blend", "muddle", "swizzle"}
+# Words a step must contain for a timer of that kind to sit on it.
+TIMER_STEP_WORDS = {
+    "shake": r"\bshak",
+    "stir": r"\bstir",
+    "blend": r"\bblend|\bblitz",
+    "muddle": r"\bmuddl|\bpress|\bcrush",
+    "swizzle": r"\bswizzl|\bchurn",
+}
 TIMER_METHODS = {"Shaken", "Stirred", "Blended", "Muddled", "Swizzled"}
 STYLE = {
     "cocktail": "Cocktail",
@@ -168,6 +177,15 @@ def main() -> None:
                 errors.append(f"{slug}: timer step out of range")
             if not 6 <= timer["seconds"] <= 30:
                 errors.append(f"{slug}: odd timer length")
+            if 0 <= timer["step"] < len(steps) and timer["verb"] in TIMER_STEP_WORDS:
+                # The timer has to sit on the step that tells you to shake/stir/etc,
+                # not on the "add everything to the shaker" step before it.
+                words = TIMER_STEP_WORDS[timer["verb"]]
+                if not re.search(words, steps[timer["step"]].lower()):
+                    errors.append(
+                        f"{slug}: {timer['verb']} timer is on step {timer['step']}, "
+                        "which doesn't mention it"
+                    )
         ings = recipe["ingredients"]
         if len(ings) < 2:
             errors.append(f"{slug}: too few ingredients")

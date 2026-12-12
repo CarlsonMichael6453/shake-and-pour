@@ -431,7 +431,7 @@ add(
     minutes=4,
     family="Liqueur & amaro",
     tags=["Coffee", "Sweet", "Spirit-Forward"],
-    timer={"step": 1, "verb": "shake", "seconds": 12},
+    timer={"step": 2, "verb": "shake", "seconds": 12},
     tip="In Mexico the carajillo is usually Licor 43 shaken hard with espresso over ice. In Spain it is often brandy stirred into hot coffee. This spec is the cold, foamy one.",
     ingredients=[
         ing("licor-43", "Licor 43", 2),

@@ -3,9 +3,11 @@ import { useAppState } from "../context/AppState";
 import { getDrink } from "../lib/catalog";
 import { formatMadeDate } from "../lib/format";
 import { BADGES, earnedBadgeIds, levelFor, madeDrinks, totalXp } from "../lib/progress";
+import { usePageTitle } from "../lib/title";
 
 export function ProgressPage() {
   const { made, favorites, cabinet } = useAppState();
+  usePageTitle("Progress");
   const xp = totalXp(made);
   const level = levelFor(xp);
   const earned = new Set(earnedBadgeIds(made, favorites, cabinet));
@@ -24,8 +26,10 @@ export function ProgressPage() {
         <p className="eyebrow">Your shift</p>
         <h1>{level.current.name}</h1>
         <p>
-          {xp} XP
-          {level.next ? ` · ${level.next.min - xp} XP to ${level.next.name}` : " · the top of the board"}
+          {xp.toLocaleString()} XP
+          {level.next
+            ? ` · ${(level.next.min - xp).toLocaleString()} XP to ${level.next.name}`
+            : " · the top of the board"}
         </p>
         <div className="xp-track" aria-hidden="true">
           <span style={{ width: `${Math.round(level.progress * 100)}%` }} />
@@ -42,7 +46,10 @@ export function ProgressPage() {
           <span>Favorites</span>
         </div>
         <div>
-          <strong>{earned.size}</strong>
+          <strong>
+            {earned.size}
+            <small>/{BADGES.length}</small>
+          </strong>
           <span>Badges</span>
         </div>
       </div>

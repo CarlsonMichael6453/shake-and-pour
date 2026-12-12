@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAppState } from "../context/AppState";
-import { drinkImage } from "../lib/catalog";
+import { drinkThumb } from "../lib/catalog";
 import { matchKind, missingIngredients } from "../lib/matching";
 import type { Drink } from "../types";
 import { FavoriteButton } from "./FavoriteButton";
@@ -14,10 +14,10 @@ export function DrinkCard({ drink }: { drink: Drink }) {
     <article className="drink-card">
       <Link to={`/drink/${drink.slug}`} className="drink-card-link">
         <img
-          src={drinkImage(drink, 1)}
+          src={drinkThumb(drink)}
           alt=""
-          width={1024}
-          height={1024}
+          width={480}
+          height={480}
           loading="lazy"
           decoding="async"
         />

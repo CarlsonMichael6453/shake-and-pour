@@ -1,3 +1,5 @@
+import { playPop } from "../lib/sound";
+
 interface FavoriteButtonProps {
   active: boolean;
   onToggle: () => void;
@@ -11,7 +13,10 @@ export function FavoriteButton({ active, onToggle, label }: FavoriteButtonProps)
       className={`fav-button${active ? " is-on" : ""}`}
       aria-pressed={active}
       aria-label={active ? `Remove ${label} from favorites` : `Save ${label} to favorites`}
-      onClick={onToggle}
+      onClick={() => {
+        if (!active) playPop();
+        onToggle();
+      }}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path

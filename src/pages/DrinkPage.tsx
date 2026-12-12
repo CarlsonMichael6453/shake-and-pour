@@ -1,24 +1,30 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { EggNote } from "../components/EggNote";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { PhotoStage } from "../components/PhotoStage";
+import { ServingsPicker } from "../components/ServingsPicker";
+import { ShareButton } from "../components/ShareButton";
 import { useAppState } from "../context/AppState";
-import { getDrink } from "../lib/catalog";
+import { getDrink, usesRawEgg } from "../lib/catalog";
 import { recipeErrorHref, suggestDrinkHref } from "../lib/feedback";
-import { formatMeasure } from "../lib/format";
+import { measureParts } from "../lib/format";
 import { isAvailable, missingIngredients } from "../lib/matching";
+import { usePageTitle } from "../lib/title";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function DrinkPage() {
   const { slug } = useParams();
   const drink = getDrink(slug);
-  const { units, favoriteSet, toggleFavorite, cabinet, cabinetSet } = useAppState();
+  const { units, favoriteSet, toggleFavorite, cabinet, cabinetSet, servingsFor } = useAppState();
   const [shot, setShot] = useState<1 | 2>(1);
+  usePageTitle(drink ? drink.name : "Not on the menu");
 
   if (!drink) return <NotFoundPage />;
 
   const missing = missingIngredients(drink, cabinetSet);
   const showMatch = cabinet.length > 0;
+  const servings = servingsFor(drink.slug);
 
   return (
     <article className="page drink-page">
@@ -47,6 +53,12 @@ export function DrinkPage() {
             />
           </div>
           <p className="lede">{drink.description}</p>
+          <div className="button-row drink-top-actions">
+            <Link to={`/make/${drink.slug}`} className="button">
+              Make it now
+            </Link>
+            <ShareButton drink={drink} />
+          </div>
           <ul className="meta-row">
             <li>{drink.method}</li>
             <li>{drink.difficulty}</li>
@@ -77,22 +89,22 @@ export function DrinkPage() {
           <section>
             <div className="section-heading">
               <h2>Ingredients</h2>
-              <p className="fine-print">1 oz = 30 ml</p>
+              <ServingsPicker slug={drink.slug} />
             </div>
+            {servings > 1 && (
+              <p className="fine-print servings-note">Amounts are for {servings} drinks.</p>
+            )}
             <ul className="ingredient-list">
               {drink.ingredients.map((ingredient, index) => {
                 const have = isAvailable(ingredient, cabinetSet);
                 const needed = ingredient.counts && !ingredient.optional;
+                const { measure, note } = measureParts(ingredient, units, servings);
                 return (
                   <li key={`${ingredient.name}-${index}`}>
-                    <span className="measure">
-                      {ingredient.oz != null
-                        ? formatMeasure(ingredient.oz, null, units)
-                        : ingredient.label || "—"}
-                    </span>
+                    <span className="measure">{measure || "—"}</span>
                     <span className="ingredient-name">
                       {ingredient.name}
-                      {ingredient.oz != null && ingredient.label ? ` · ${ingredient.label}` : ""}
+                      {note ? ` · ${note}` : ""}
                       {ingredient.optional && <em> optional</em>}
                       {showMatch && needed && have && <em className="have"> in your bar</em>}
                       {showMatch && needed && !have && <em className="miss"> need this</em>}
@@ -101,8 +113,10 @@ export function DrinkPage() {
                 );
               })}
             </ul>
+            {usesRawEgg(drink) && <EggNote />}
             <p className="fine-print">Glass: {drink.glassware}</p>
             <p className="fine-print">Garnish: {drink.garnish}</p>
+            <p className="fine-print">1 oz = 30 ml</p>
           </section>
 
           <section>

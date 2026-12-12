@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { DrinkCard } from "../components/DrinkCard";
 import { useAppState } from "../context/AppState";
-import { GROUP_LABELS, cabinet, drinks, starterBar } from "../lib/catalog";
+import { GROUP_LABELS, cabinet, drinks, normalizeSearch, starterBar } from "../lib/catalog";
 import { ingredientIds, missingIngredients } from "../lib/matching";
+import { usePageTitle } from "../lib/title";
 import type { CabinetGroup } from "../types";
 
 const GROUPS: CabinetGroup[] = ["spirit", "wine", "liqueur", "mixer", "pantry"];
@@ -11,13 +12,15 @@ const GROUPS: CabinetGroup[] = ["spirit", "wine", "liqueur", "mixer", "pantry"];
 export function BarPage() {
   const { cabinet: ownedIds, cabinetSet, toggleCabinet, replaceCabinet } = useAppState();
   const [query, setQuery] = useState("");
-  const needle = query.trim().toLowerCase();
+  const needle = normalizeSearch(query);
+  usePageTitle("My Bar");
 
   const grouped = useMemo(() => {
     return GROUPS.map((group) => ({
       group,
       items: cabinet.filter(
-        (item) => item.group === group && (needle === "" || item.name.toLowerCase().includes(needle)),
+        (item) =>
+          item.group === group && (needle === "" || normalizeSearch(item.name).includes(needle)),
       ),
     })).filter((section) => section.items.length > 0);
   }, [needle]);
@@ -26,8 +29,13 @@ export function BarPage() {
     () => drinks.filter((drink) => missingIngredients(drink, cabinetSet).length === 0),
     [cabinetSet],
   );
+  // With nothing ticked, "one bottle away" would only list the one-bottle
+  // shots, which reads as a mistake. Start counting once the shelf has something.
   const close = useMemo(
-    () => drinks.filter((drink) => missingIngredients(drink, cabinetSet).length === 1),
+    () =>
+      cabinetSet.size === 0
+        ? []
+        : drinks.filter((drink) => missingIngredients(drink, cabinetSet).length === 1),
     [cabinetSet],
   );
 
@@ -80,13 +88,20 @@ export function BarPage() {
       </div>
 
       <div className="button-row">
-        <button type="button" className="button" onClick={() => replaceCabinet(starterBar)}>
+        <button
+          type="button"
+          className="button"
+          // Add the starter bottles to the shelf; never untick what's already there.
+          onClick={() => replaceCabinet([...ownedIds, ...starterBar])}
+        >
           Stock a starter bar
         </button>
         <button
           type="button"
           className="button button-ghost"
-          onClick={() => replaceCabinet([])}
+          onClick={() => {
+            if (window.confirm("Untick everything on your shelf?")) replaceCabinet([]);
+          }}
           disabled={ownedIds.length === 0}
         >
           Clear the shelf
@@ -141,7 +156,11 @@ export function BarPage() {
       <section className="match-section">
         <h2>One ingredient away</h2>
         {close.length === 0 ? (
-          <p className="empty-inline">No near misses. Either you're fully stocked, or a few more bottles will open the board.</p>
+          <p className="empty-inline">
+            {ownedIds.length === 0
+              ? "Tick a few bottles and the near misses show up here."
+              : "No near misses. Either you're fully stocked, or a few more bottles will open the board."}
+          </p>
         ) : (
           <div className="drink-grid">
             {close.map((drink) => (
@@ -155,7 +174,9 @@ export function BarPage() {
         <h2>The shopping list</h2>
         {shopping.length === 0 ? (
           <p className="empty-inline">
-            Nothing to buy right now — no drink on the board is a single bottle away.
+            {ownedIds.length === 0
+              ? "Tick what you own first. Then this lists the bottles that open the most drinks."
+              : "Nothing to buy right now — no drink on the board is a single bottle away."}
           </p>
         ) : (
           <ul className="shopping-list">

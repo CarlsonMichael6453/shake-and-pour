@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
       content="Shake & Pour teaches 150 popular bar drinks with measured recipes, a home-bar matcher, and a guided make-it-now mode."
@@ -12,15 +12,19 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Shake & Pour" />
+    <!-- Link previews. __SITE_URL__ is filled in by vite.config.ts, and every
+         drink gets its own copy of these tags at build time. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shake &amp; Pour" />
+    <meta property="og:title" content="Shake &amp; Pour" />
+    <meta property="og:description" content="150 bar drinks with measured recipes, a home-bar matcher, and a guided make-it-now mode." />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:image" content="__SITE_URL__images/drinks/1-negroni-2.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="__SITE_URL__" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" href="%BASE_URL%icons/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,680;1,9..144,560&family=Outfit:wght@380;480;580;680&display=swap"
-      rel="stylesheet"
-    />
     <title>Shake &amp; Pour</title>
   </head>
   <body>

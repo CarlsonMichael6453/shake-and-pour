@@ -1,6 +1,8 @@
 import { FeedbackForm } from "../components/FeedbackForm";
+import { usePageTitle } from "../lib/title";
 
 export function FeedbackPage() {
+  usePageTitle("Feedback");
   return (
     <div className="page feedback-page">
       <header className="page-intro">

@@ -8,6 +8,7 @@ import {
 } from "react";
 import type { CompletionResult, MadeLog, ReviewState, UnitSystem } from "../types";
 import { earnedBadgeIds, totalXp, xpGainForNextMake } from "../lib/progress";
+import { setSoundEnabled } from "../lib/sound";
 import {
   REVIEW_INTERVAL_MS,
   clearSavedProgress,
@@ -15,17 +16,29 @@ import {
   loadFavorites,
   loadMade,
   loadReview,
+  loadSound,
   loadUnits,
+  loadWelcomed,
   saveCabinet,
   saveFavorites,
   saveMade,
   saveReview,
+  saveSound,
   saveUnits,
+  saveWelcomed,
 } from "../lib/storage";
 
 interface AppStateValue {
   units: UnitSystem;
   setUnits: (units: UnitSystem) => void;
+  sound: boolean;
+  setSound: (on: boolean) => void;
+  /** False until the first-visit notice (legal drinking age) is accepted. */
+  welcomed: boolean;
+  acceptWelcome: () => void;
+  /** How many drinks the open recipe is multiplied for (1 unless changed). */
+  servingsFor: (slug: string) => number;
+  setServings: (slug: string, count: number) => void;
   cabinet: string[];
   cabinetSet: Set<string>;
   toggleCabinet: (id: string) => void;
@@ -42,6 +55,14 @@ const AppStateContext = createContext<AppStateValue | null>(null);
 
 export function AppStateProvider({ children }: { children: ReactNode }) {
   const [units, setUnitsState] = useState<UnitSystem>(loadUnits);
+  const [sound, setSoundState] = useState<boolean>(loadSound);
+  const [welcomed, setWelcomed] = useState<boolean>(loadWelcomed);
+  // Remembered for one drink at a time and not saved: the next recipe you
+  // open starts back at a single drink.
+  const [servings, setServingsState] = useState<{ slug: string; count: number }>({
+    slug: "",
+    count: 1,
+  });
   const [cabinet, setCabinet] = useState<string[]>(loadCabinet);
   const [favorites, setFavorites] = useState<string[]>(loadFavorites);
   const [made, setMade] = useState<MadeLog>(loadMade);
@@ -50,6 +71,26 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const setUnits = useCallback((next: UnitSystem) => {
     setUnitsState(next);
     saveUnits(next);
+  }, []);
+
+  const setSound = useCallback((on: boolean) => {
+    setSoundState(on);
+    setSoundEnabled(on);
+    saveSound(on);
+  }, []);
+
+  const acceptWelcome = useCallback(() => {
+    setWelcomed(true);
+    saveWelcomed();
+  }, []);
+
+  const servingsFor = useCallback(
+    (slug: string) => (servings.slug === slug ? servings.count : 1),
+    [servings],
+  );
+
+  const setServings = useCallback((slug: string, count: number) => {
+    setServingsState({ slug, count });
   }, []);
 
   const toggleCabinet = useCallback((id: string) => {
@@ -110,7 +151,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const resetProgress = useCallback(() => {
     clearSavedProgress();
-    setUnitsState("oz");
     setCabinet([]);
     setFavorites([]);
     setMade({});
@@ -121,6 +161,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     () => ({
       units,
       setUnits,
+      sound,
+      setSound,
+      welcomed,
+      acceptWelcome,
+      servingsFor,
+      setServings,
       cabinet,
       cabinetSet: new Set(cabinet),
       toggleCabinet,
@@ -135,6 +181,12 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     [
       units,
       setUnits,
+      sound,
+      setSound,
+      welcomed,
+      acceptWelcome,
+      servingsFor,
+      setServings,
       cabinet,
       toggleCabinet,
       replaceCabinet,

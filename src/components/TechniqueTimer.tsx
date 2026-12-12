@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { playTimerDone, startTechniqueLoop, stopTechniqueLoop, unlockSound } from "../lib/sound";
 import type { TimerVerb } from "../types";
 
 const VERB_LABEL: Record<TimerVerb, string> = {
@@ -44,6 +45,8 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
       leftRef.current = 0;
       setRemaining(0);
       setRunning(false);
+      stopTechniqueLoop();
+      playTimerDone();
       if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
         navigator.vibrate([24, 40, 24]);
       }
@@ -62,25 +65,33 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
     // requestAnimationFrame stops while the tab is hidden or the phone is
     // locked, so a plain timer also guards the finish (and the buzz).
     const timeout = window.setTimeout(finish, leftRef.current * 1000 + 60);
+    // The sound of the tin (or the spoon) for as long as the timer runs.
+    startTechniqueLoop(verb);
     // Keep the screen awake mid-shake where the browser supports it.
     let wakeLock: { release: () => void } | null = null;
+    let cleanedUp = false;
     const nav = navigator as Navigator & {
       wakeLock?: { request: (type: "screen") => Promise<{ release: () => void }> };
     };
     nav.wakeLock
       ?.request("screen")
       .then((lock) => {
-        wakeLock = lock;
+        // If the timer already stopped while the lock was being granted,
+        // hand it straight back so the screen can sleep again.
+        if (cleanedUp) lock.release();
+        else wakeLock = lock;
       })
       .catch(() => {
         // Wake lock is a nicety, not a requirement.
       });
     return () => {
+      cleanedUp = true;
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timeout);
+      stopTechniqueLoop();
       wakeLock?.release();
     };
-  }, [running]);
+  }, [running, verb]);
 
   const done = !running && remaining <= 0.05;
   const shown = Math.max(0, Math.ceil(remaining - 0.001));
@@ -90,6 +101,8 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
   const label = VERB_LABEL[verb];
 
   function start() {
+    // Phones only allow sound after a tap, so wake the audio here.
+    unlockSound();
     if (done) {
       leftRef.current = seconds;
       setRemaining(seconds);

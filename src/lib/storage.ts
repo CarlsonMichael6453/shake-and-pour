@@ -2,6 +2,8 @@ import type { MadeLog, ReviewState, UnitSystem } from "../types";
 
 const KEYS = {
   units: "shake-pour:units",
+  sound: "shake-pour:sound",
+  welcome: "shake-pour:welcome",
   cabinet: "shake-pour:cabinet",
   favorites: "shake-pour:favorites",
   made: "shake-pour:made",
@@ -38,6 +40,24 @@ export function loadUnits(): UnitSystem {
 
 export function saveUnits(units: UnitSystem) {
   writeRaw(KEYS.units, units);
+}
+
+export function loadSound(): boolean {
+  // Sound is on unless it was switched off.
+  return readRaw(KEYS.sound) !== false;
+}
+
+export function saveSound(on: boolean) {
+  writeRaw(KEYS.sound, on);
+}
+
+/** Whether the first-visit notice (legal drinking age) has been accepted. */
+export function loadWelcomed(): boolean {
+  return readRaw(KEYS.welcome) === true;
+}
+
+export function saveWelcomed() {
+  writeRaw(KEYS.welcome, true);
 }
 
 export function loadCabinet(): string[] {
@@ -87,8 +107,12 @@ export function saveReview(state: ReviewState) {
 }
 
 export function clearSavedProgress() {
+  // Settings (units and sound) and the first-visit notice are not progress,
+  // so Reset leaves them alone.
   try {
-    Object.values(KEYS).forEach((key) => localStorage.removeItem(key));
+    [KEYS.cabinet, KEYS.favorites, KEYS.made, KEYS.review].forEach((key) =>
+      localStorage.removeItem(key),
+    );
   } catch {
     // Ignore storage failures.
   }
