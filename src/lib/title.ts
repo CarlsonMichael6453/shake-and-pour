@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-
-const APP_NAME = "Shake & Pour";
+import { APP_NAME } from "../config";
 
 /** Names the browser tab (and a shared link) after the page that's open. */
 export function usePageTitle(title?: string) {

@@ -167,7 +167,14 @@ ul, ol { margin: 0; padding: 0; }
 }
 .top-actions { flex: none; }
 .brand em { color: var(--amber); font-style: italic; }
-.brand-mark { width: 32px; height: 32px; flex: none; }
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(240, 194, 122, 0.45);
+}
 .top-actions { display: flex; align-items: center; gap: 8px; }
 .text-link {
   color: var(--cream);
@@ -884,12 +891,85 @@ main {
 }
 .form-notice { color: var(--gold); }
 
-.site-note {
+.site-footer {
   margin-top: 28px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.tip-jar-button {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+}
+.tip-jar-button:hover { border-color: var(--gold); background: rgba(240, 194, 122, 0.08); }
+.site-note {
+  margin-top: 0;
   color: var(--muted);
   font-size: 0.82rem;
   text-align: center;
 }
+.tip-jar-backdrop { z-index: 36; }
+.tip-jar {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: min(92dvh, 760px);
+  overflow: auto;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 20px 20px;
+  background:
+    radial-gradient(420px 180px at 50% -10%, rgba(80, 190, 255, 0.12), transparent 60%),
+    var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.tip-jar-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  border: 1px solid var(--line-strong);
+  background: rgba(20, 14, 10, 0.82);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.tip-jar-frame {
+  width: min(100%, 280px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #050505;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.tip-jar-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.tip-jar h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); }
+.tip-jar p { color: var(--cream-dim); max-width: 38ch; }
+.tip-jar-actions { display: grid; justify-items: center; gap: 12px; }
+.tip-soon {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(240, 194, 122, 0.08);
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+}
+.tip-jar .button { min-width: 11rem; }
 
 .welcome-backdrop {
   position: fixed;
@@ -975,8 +1055,11 @@ main {
     width: 100%;
     text-align: left;
     text-decoration: none;
+    text-wrap: balance;
     padding: 10px 12px;
+    border: 0;
     border-radius: 12px;
+    background: transparent;
     color: var(--cream-dim);
   }
   .sidebar .text-button:hover { background: var(--bg-card); color: var(--cream); }

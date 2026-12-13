@@ -1,4 +1,4 @@
-import { APP_VERSION, FEEDBACK_EMAIL } from "../config";
+import { APP_NAME, APP_VERSION, FEEDBACK_EMAIL } from "../config";
 
 export function deviceDetails(): string {
   const nav = typeof navigator === "undefined" ? null : navigator;
@@ -26,7 +26,7 @@ export function feedbackBody(input: {
   email: string;
 }): string {
   return [
-    "Shake & Pour feedback",
+    `${APP_NAME} feedback`,
     `Sentiment: ${input.sentiment === "up" ? "thumbs up" : "thumbs down"}`,
     `Rating: ${input.stars > 0 ? `${input.stars}/5` : "not set"}`,
     "",
@@ -64,7 +64,7 @@ export function suggestDrinkBody(drinkName?: string): string {
 }
 
 export function suggestDrinkHref(drinkName?: string): string {
-  return mailtoLink("Suggest a drink — Shake & Pour", suggestDrinkBody(drinkName));
+  return mailtoLink(`Suggest a drink — ${APP_NAME}`, suggestDrinkBody(drinkName));
 }
 
 export async function copyText(text: string): Promise<boolean> {

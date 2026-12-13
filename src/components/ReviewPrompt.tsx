@@ -36,7 +36,7 @@ export function ReviewPrompt() {
           <p>Thank you. That means a lot to the bar.</p>
         ) : (
           <>
-            <p>Thanks! Share Shake &amp; Pour with a friend or add it to your home screen.</p>
+            <p>Thanks! Share Shaker Tap with a friend or add it to your home screen.</p>
             <div className="button-row">
               <button type="button" className="button" onClick={onShare}>
                 Share app
@@ -46,7 +46,7 @@ export function ReviewPrompt() {
         )
       ) : (
         <>
-          <h3>Enjoying Shake & Pour?</h3>
+          <h3>Enjoying Shaker Tap?</h3>
           <p>If the drinks are landing, a kind word helps. If something's off, tell us.</p>
           <div className="button-row">
             <button type="button" className="button" onClick={onLove}>

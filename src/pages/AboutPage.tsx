@@ -16,7 +16,7 @@ export function AboutPage() {
     <div className="page about-page">
       <header className="page-intro">
         <p className="eyebrow">About</p>
-        <h1>Shake & Pour</h1>
+        <h1>Shaker Tap</h1>
         <p>
           A pocket bar book for 180 drinks people actually order. Measured recipes, a cabinet
           matcher, and a make-it-now walkthrough for when the glass is already in your hand.
@@ -26,7 +26,7 @@ export function AboutPage() {
       <section className="prose">
         <h2>Credit</h2>
         <p>
-          Shake & Pour is made by <strong>KoiFlame Studios LLC</strong>.
+          Shaker Tap is made by <strong>KoiFlame Studios LLC</strong>.
         </p>
         <p className="fine-print">Version {APP_VERSION}</p>
       </section>
@@ -86,7 +86,7 @@ export function AboutPage() {
       <section className="prose">
         <h2>Drink responsibly</h2>
         <p>
-          Shake & Pour is for adults of legal drinking age where they live. Know your limit, never
+          Shaker Tap is for adults of legal drinking age where they live. Know your limit, never
           drink and drive, and skip alcohol if you're pregnant or it doesn't mix with your
           medication.
         </p>

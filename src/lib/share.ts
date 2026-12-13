@@ -1,3 +1,4 @@
+import { APP_NAME } from "../config";
 import type { Drink } from "../types";
 import { copyText } from "./feedback";
 
@@ -16,8 +17,8 @@ export type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
 export async function shareApp(): Promise<ShareOutcome> {
   const url = `${window.location.origin}${import.meta.env.BASE_URL}`;
   const payload = {
-    title: "Shake & Pour",
-    text: "Shake & Pour — measured recipes for 180 bar drinks.",
+    title: APP_NAME,
+    text: `${APP_NAME} — measured recipes for 180 bar drinks.`,
     url,
   };
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -36,7 +37,7 @@ export async function shareDrink(drink: Pick<Drink, "name" | "slug" | "descripti
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
     try {
       await navigator.share({
-        title: `${drink.name} · Shake & Pour`,
+        title: `${drink.name} · ${APP_NAME}`,
         text: `${drink.name}: ${drink.description}`,
         url,
       });

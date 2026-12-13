@@ -1,7 +1,7 @@
 {
-  "name": "Shake & Pour",
-  "short_name": "Shake & Pour",
-  "description": "Learn 180 classic bar drinks with guided recipes, a home-bar matcher, and make-it-now timers.",
+  "name": "Shaker Tap",
+  "short_name": "Shaker Tap",
+  "description": "Shaker Tap teaches 180 classic bar drinks with guided recipes, a home-bar matcher, and make-it-now timers.",
   "start_url": "/shake-and-pour/",
   "scope": "/shake-and-pour/",
   "display": "standalone",

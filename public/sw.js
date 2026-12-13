@@ -1,15 +1,15 @@
-/* Shake & Pour service worker: real offline support.
+/* Shaker Tap service worker: real offline support.
    - Page loads: network first, falling back to the cached app shell offline.
    - Drink photos, large and small: cache first (they never change once published).
    - Other static files (scripts, styles, icons, fonts): stale-while-revalidate,
      so repeat visits are instant and the app keeps working with no signal. */
 
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL_CACHE = `sp-shell-${VERSION}`;
 // Photos never change once published, so this cache keeps its name across
 // app updates and nobody has to download their photos again.
 const IMAGE_CACHE = "sp-images-v2";
-const SHELL_URLS = ["./", "./index.html", "./404.html", "./manifest.webmanifest", "./icons/favicon-32.png"];
+const SHELL_URLS = ["./", "./index.html", "./404.html", "./manifest.webmanifest", "./icons/favicon-32x32.png"];
 
 // The app's script and style files have a different name in every build, so
 // read them out of the page itself and save them at install time. Without

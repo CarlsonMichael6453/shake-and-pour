@@ -1,6 +1,6 @@
-# Shake & Pour
+# Shaker Tap
 
-A mobile-first guide to 180 bar drinks, made by **KoiFlame Studios LLC**.
+A mobile-first guide to 180 bar drinks, made by **KoiFlame Studios LLC**. The GitHub Pages base path stays `/shake-and-pour/`.
 
 Recipes include measured ingredients (ounces or milliliters), method, ice, difficulty, flavor tags, step-by-step instructions, and a bartender tip. Make It Now walks through a drink with a shake or stir timer. My Bar matches your bottles to what you can pour. Favorites, drinks made, and badges stay in this browser.
 
@@ -46,4 +46,5 @@ Fraunces and Outfit are served from `src/fonts/` (SIL Open Font License, see `sr
 - **Shake for a surprise** listens to the phone's motion sensor (`src/lib/motion.ts`). iPhones ask for permission the first time the button is tapped.
 - **Share** on a drink opens the phone's share sheet, or copies the link on a computer (`src/lib/share.ts`).
 - **Sound** is made in code with the Web Audio API (`src/lib/sound.ts`), so there are no sound files. It can be switched off under About.
+- **Tip jar** is the "Buy the bartender a round" button in the footer. Paste a Ko-fi, Stripe Payment Link, or Buy Me a Coffee URL into `TIP_JAR_URL` in `src/config.ts` when it is ready. Until then the jar says the link is coming soon and offers a share button.
 
