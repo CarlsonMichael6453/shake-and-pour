@@ -12,7 +12,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const APP_NAME = "Shake & Pour";
+const APP_NAME = "Shaker Tap";
 
 function escapeHtml(text) {
   return String(text)
@@ -71,6 +71,18 @@ export function withPageMeta(html, { title, description, url, image }) {
       "og:image",
     );
   }
+  out = replaceOnce(
+    out,
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    "twitter:title",
+  );
+  out = replaceOnce(
+    out,
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+    "twitter:description",
+  );
   return out;
 }
 
@@ -90,12 +102,12 @@ export function pageList(catalog, siteUrl) {
     {
       path: "about",
       title: `About · ${APP_NAME}`,
-      description: "About Shake & Pour, a pocket bar book by KoiFlame Studios LLC.",
+      description: "About Shaker Tap, a pocket bar book by KoiFlame Studios LLC.",
     },
     {
       path: "feedback",
       title: `Feedback · ${APP_NAME}`,
-      description: "Tell us what's working in Shake & Pour and what isn't.",
+      description: "Tell us what's working in Shaker Tap and what isn't.",
     },
   ];
   for (const drink of catalog.drinks) {

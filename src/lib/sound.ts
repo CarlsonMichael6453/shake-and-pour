@@ -1,4 +1,4 @@
-// Shake & Pour sounds.
+// Shaker Tap sounds.
 // Every sound is synthesized with the Web Audio API, so there are no audio
 // files to download and everything keeps working offline. Phones only allow
 // sound after a tap, so call unlockSound() from a click handler before the

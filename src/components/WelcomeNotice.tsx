@@ -18,11 +18,11 @@ export function WelcomeNotice() {
   return (
     <div className="welcome-backdrop">
       <div className="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-        <p className="eyebrow">Welcome to Shake &amp; Pour</p>
+        <p className="eyebrow">Welcome to Shaker Tap</p>
         <h2 id="welcome-title">A bar book for adults</h2>
         <p>
-          These recipes are made with alcohol. Shake &amp; Pour is for people of legal drinking age
-          where they live.
+          These recipes are made with alcohol. Shaker Tap is for people of legal drinking age where
+          they live.
         </p>
         <p className="fine-print">Please drink responsibly, and never drink and drive.</p>
         <button ref={button} type="button" className="button" onClick={acceptWelcome}>

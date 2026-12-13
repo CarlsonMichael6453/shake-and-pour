@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { APP_VERSION } from "../config";
+import { APP_NAME, APP_VERSION } from "../config";
 import { copyText, feedbackBody, mailtoLink } from "../lib/feedback";
 
 export function FeedbackForm() {
@@ -28,7 +28,7 @@ export function FeedbackForm() {
       return;
     }
     setNotice("");
-    window.location.href = mailtoLink("Shake & Pour feedback", body);
+    window.location.href = mailtoLink(`${APP_NAME} feedback`, body);
   }
 
   async function onCopy() {
@@ -44,7 +44,7 @@ export function FeedbackForm() {
   return (
     <form className="feedback-form" onSubmit={onSubmit}>
       <fieldset>
-        <legend>How does Shake & Pour feel?</legend>
+        <legend>How does {APP_NAME} feel?</legend>
         <div className="thumb-row">
           <button
             type="button"

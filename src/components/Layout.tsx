@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAppState } from "../context/AppState";
 import { suggestDrinkBody, suggestDrinkHref } from "../lib/feedback";
 import { CopyMessageButton } from "./CopyMessageButton";
 import { GlossaryProvider } from "./GlossaryDrawer";
+import { TipJarModal } from "./TipJarModal";
 import { WelcomeNotice } from "./WelcomeNotice";
 
 const LINKS = [
@@ -16,7 +17,27 @@ const LINKS = [
 export function Layout() {
   const { units, setUnits } = useAppState();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [tipOpen, setTipOpen] = useState(false);
+  const tipReturn = useRef<HTMLElement | null>(null);
   const making = useLocation().pathname.startsWith("/make");
+
+  function openTipJar(event: MouseEvent<HTMLButtonElement>) {
+    tipReturn.current = event.currentTarget;
+    setMenuOpen(false);
+    setTipOpen(true);
+  }
+
+  function closeTipJar() {
+    setTipOpen(false);
+    const back = tipReturn.current;
+    window.setTimeout(() => {
+      if (back && document.contains(back)) {
+        back.focus();
+        return;
+      }
+      document.querySelector<HTMLButtonElement>(".menu-button")?.focus();
+    }, 0);
+  }
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -35,10 +56,14 @@ export function Layout() {
       </a>
       <header className="topbar">
         <NavLink to="/" className="brand" end>
-          <Mark />
-          <span>
-            Shake <em>&</em> Pour
-          </span>
+          <img
+            className="brand-mark"
+            src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
+            alt=""
+            width={36}
+            height={36}
+          />
+          <span>Shaker Tap</span>
         </NavLink>
         <div className="top-actions">
           <button
@@ -83,6 +108,9 @@ export function Layout() {
             <NavLink to="/about" onClick={() => setMenuOpen(false)}>
               About
             </NavLink>
+            <button type="button" onClick={openTipJar}>
+              Buy the bartender a round
+            </button>
             <button type="button" onClick={() => setMenuOpen(false)}>
               Close
             </button>
@@ -101,18 +129,27 @@ export function Layout() {
             <NavLink to="/feedback">Send feedback</NavLink>
             <a href={suggestDrinkHref()}>Suggest a drink</a>
             <CopyMessageButton text={suggestDrinkBody()} compact />
+            <button type="button" className="text-button" onClick={openTipJar}>
+              Buy the bartender a round
+            </button>
           </nav>
         </aside>
         <main id="main">
           <Outlet />
           {!making && (
-            <p className="site-note">
-              Please drink responsibly. Shake &amp; Pour is for adults of legal drinking age.
-            </p>
+            <footer className="site-footer">
+              <button type="button" className="tip-jar-button" onClick={openTipJar}>
+                Buy the bartender a round
+              </button>
+              <p className="site-note">
+                Please drink responsibly. Shaker Tap is for adults of legal drinking age.
+              </p>
+            </footer>
           )}
         </main>
       </div>
       <WelcomeNotice />
+      {tipOpen && <TipJarModal onClose={closeTipJar} />}
       <nav className="tabbar" aria-label="Primary">
         {LINKS.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end}>
@@ -123,18 +160,6 @@ export function Layout() {
       </nav>
     </div>
     </GlossaryProvider>
-  );
-}
-
-function Mark() {
-  return (
-    <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="1" y="1" width="30" height="30" rx="8" fill="#2a1b12" stroke="#e6b05c" />
-      <path d="M8 14h16l-5 6h-6z" fill="#e08a2e" />
-      <path d="M8 14h16" stroke="#f4e8d6" strokeWidth="1.4" />
-      <path d="M16 20v5" stroke="#f4e8d6" strokeWidth="1.6" />
-      <path d="M12 25.5h8" stroke="#f4e8d6" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
   );
 }
 
