@@ -182,6 +182,21 @@ ul, ol { margin: 0; padding: 0; }
   font-size: 0.92rem;
   padding: 6px 8px;
 }
+#drink-search { scroll-margin-top: calc(var(--topbar) + 24px); }
+.search-shortcut {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+}
+@media (max-width: 390px) {
+  .top-actions { gap: 4px; }
+  .topbar:has(.search-shortcut) .brand-mark { display: none; }
+}
 .menu-button, .unit-toggle {
   border: 1px solid var(--line-strong);
   background: transparent;

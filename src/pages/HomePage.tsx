@@ -205,6 +205,7 @@ export function HomePage() {
         <label className="search">
           <span className="sr-only">Search drinks</span>
           <input
+            id="drink-search"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
