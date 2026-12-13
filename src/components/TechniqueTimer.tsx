@@ -10,6 +10,14 @@ const VERB_LABEL: Record<TimerVerb, string> = {
   swizzle: "Swizzle",
 };
 
+const RUNNING_LABEL: Record<TimerVerb, string> = {
+  shake: "Shaking",
+  stir: "Stirring",
+  blend: "Blending",
+  muddle: "Muddling",
+  swizzle: "Swizzling",
+};
+
 interface TechniqueTimerProps {
   verb: TimerVerb;
   seconds: number;
@@ -147,7 +155,10 @@ export function TechniqueTimer({ verb, seconds, onRunningChange }: TechniqueTime
       <div className="timer-copy">
         <p>{done ? `${label} done` : `${label} for ${seconds}s`}</p>
         <p className="timer-note">
-          {done ? "That was a proper one. Carry on when you're ready." : "Start when the tin or glass is ready."}
+          {done ? "That was a proper one. Carry on when you're ready."
+            : running ? RUNNING_LABEL[verb]
+            : paused ? "Paused"
+            : "Start when the tin or glass is ready."}
         </p>
         <div className="timer-actions">
           {running ? (
